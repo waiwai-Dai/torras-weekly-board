@@ -1028,7 +1028,7 @@
 
 <script>
   const PRESET_TAGS = ['黄金前3秒', '痛点强共鸣', 'BGM抓耳', '质感开箱', '场景实测', '价格/活动钩子', '自然流回温'];
-  const STORAGE_KEY = 'creative_pulse_reference_week_2026w48_v2';
+  const STORAGE_KEY = 'creative_pulse_dual112329_roi345_samples_v1';
 
   const INITIAL_STORE = {
     activeWeek: '2026-W47 (参考周)',
@@ -2281,7 +2281,16 @@
   function loadStore() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        const referenceWeek = '2026-W48（11.23—11.29）';
+        const referenceData = saved.weeks?.[referenceWeek] || INITIAL_STORE.weeks[referenceWeek];
+        const migrated = { ...saved, activeWeek: referenceWeek, weeks: { [referenceWeek]: referenceData } };
+        if (JSON.stringify(saved) !== JSON.stringify(migrated)) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        }
+        return migrated;
+      }
     } catch {}
     return JSON.parse(JSON.stringify(INITIAL_STORE));
   }
