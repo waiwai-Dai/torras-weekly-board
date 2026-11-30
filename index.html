@@ -775,7 +775,7 @@
           <h1>本周素材增长诊断</h1>
           <p>用「消耗 × ROI 四象限」识别真正能放大的明星素材，而不是只看流水账。</p>
         </div>
-        <span class="delta delta-hot" id="weekStatusTag">统计周期 11.23—11.29 · 两户合并</span>
+      <span class="delta delta-hot" id="weekStatusTag">参考周 11.23—11.29 · 两户合并</span>
       </div>
 
       <div class="kpi-grid" id="kpiGrid"></div>
@@ -1028,7 +1028,7 @@
 
 <script>
   const PRESET_TAGS = ['黄金前3秒', '痛点强共鸣', 'BGM抓耳', '质感开箱', '场景实测', '价格/活动钩子', '自然流回温'];
-  const STORAGE_KEY = 'creative_pulse_dual112329_roi345_samples_v1';
+  const STORAGE_KEY = 'creative_pulse_reference_week_2026w48_v2';
 
   const INITIAL_STORE = {
     activeWeek: '2026-W47 (参考周)',
@@ -2243,6 +2243,10 @@
   ]
 };
   INITIAL_STORE.activeWeek = "2026-W48（11.23—11.29）";
+  // 仅保留用户指定的 2026-W48，并将其作为参考周；后续仍可新建周报。
+  INITIAL_STORE.weeks = {
+    "2026-W48（11.23—11.29）": INITIAL_STORE.weeks["2026-W48（11.23—11.29）"]
+  };
   let store = loadStore();
   if (!store.weeks[INITIAL_STORE.activeWeek]) {
     store.weeks[INITIAL_STORE.activeWeek] = JSON.parse(JSON.stringify(INITIAL_STORE.weeks[INITIAL_STORE.activeWeek]));
@@ -2314,7 +2318,7 @@
 
   function renderWeekSelect() {
     const sel = document.getElementById('weekSelect');
-    sel.innerHTML = Object.keys(store.weeks).map(w => `<option value="${w}" ${w === store.activeWeek ? 'selected' : ''}>📅 ${w}</option>`).join('');
+    sel.innerHTML = Object.keys(store.weeks).map(w => `<option value="${w}" ${w === store.activeWeek ? 'selected' : ''}>📅 ${w === '2026-W48（11.23—11.29）' ? '2026-W48（11.23—11.29，参考周）' : w}</option>`).join('');
   }
 
   function changeWeek() {
