@@ -2364,7 +2364,12 @@
     const list = wkData().materials;
     const totalSpend = list.reduce((s, m) => s + Number(m.spend || 0), 0);
     const totalOrders = list.reduce((s, m) => s + Number(m.orders || 0), 0);
-    const avgRoi = list.length ? list.reduce((s, m) => s + Number(m.roi || 0), 0) / list.length : 0;
+    const account = wkData().accountSummary;
+    const accountSpend = Number(account?.globalSpend || 0) + Number(account?.cfSpend || 0);
+    const accountPaid = Number(account?.globalGMV || 0) + Number(account?.cfGMV || 0);
+    const avgRoi = accountSpend
+      ? accountPaid / accountSpend
+      : (list.length ? list.reduce((s, m) => s + Number(m.roi || 0), 0) / list.length : 0);
     const best = list.reduce((b, m) => (m.roi > (b?.roi || 0) ? m : b), null);
 
     document.getElementById('weekStatusTag').textContent = wkData().accountName ? `${wkData().accountName} · 全域 + 乘方 · ${wkData().period || ''}` : '参考周 11.23—11.29';
@@ -2380,9 +2385,9 @@
         <div class="kpi-foot"><span>已记录转化 ${totalOrders} 单</span><span>均单耗 ¥${totalOrders ? Math.round(totalSpend / totalOrders) : 0}</span></div>
       </div>
       <div class="kpi">
-        <div class="kpi-top"><span>平均投放 ROI</span><span class="delta delta-up">基准 ≥ 3.45</span></div>
+        <div class="kpi-top"><span>${accountSpend ? '账户整体支付 ROI' : '平均投放 ROI'}</span><span class="delta delta-up">基准 ≥ 3.45</span></div>
         <div class="kpi-val num">${avgRoi.toFixed(2)}</div>
-        <div class="kpi-foot"><span>达标率 ${list.length ? Math.round(list.filter(x => x.roi >= 3.45).length / list.length * 100) : 0}%</span><span>按本轮已核计划汇总</span></div>
+        <div class="kpi-foot"><span>素材 ROI 过线 ${list.filter(x => x.roi >= 3.45).length}/${list.length} 条</span><span>按本轮已核计划汇总</span></div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><span>本周效率之星</span><span class="delta delta-hot">ROI 峰值</span></div>
