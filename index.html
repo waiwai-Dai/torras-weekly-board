@@ -755,7 +755,7 @@
 
   <!-- Main Workspace -->
   <main>
-<div style="margin:0 0 18px;padding:16px 20px;border-radius:12px;background:#edf5f1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div>媒介达人 · 千川可用余额 <strong style="font-size:24px">¥26,678.68</strong></div><span style="font-size:13px;color:#60736b">后台更新于 2026-11-30 09:38 · 余额快照</span></div>
+<div style="margin:0 0 18px;padding:16px 20px;border-radius:12px;background:#edf5f1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div>媒介达人 · 千川可用余额 <strong style="font-size:24px">¥69,121.52</strong></div><span style="font-size:13px;color:#60736b">后台更新于 2026-12-07 09:44 · 媒介达人账户余额快照</span></div>
     <div class="topbar">
       <div class="week-bar">
         <select class="week-select" id="weekSelect" onchange="changeWeek()"></select>
@@ -775,9 +775,10 @@
           <h1>本周素材增长诊断</h1>
           <p>用「消耗 × ROI 四象限」识别真正能放大的明星素材，而不是只看流水账。</p>
         </div>
-      <span class="delta delta-hot" id="weekStatusTag">参考周 11.23—11.29 · 两户合并</span>
+      <span class="delta delta-hot" id="weekStatusTag">媒介达人 · 全域 + 乘方</span>
       </div>
 
+      <div id="weekSummary" style="margin:0 0 16px;"></div>
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="overview-grid">
@@ -882,7 +883,7 @@
       <div class="page-head">
         <div>
           <h1>老内容二次起量观察</h1>
-          <p>复核结果：两个账户在全域、乘方各取消耗前10计划，按素材ID合并后有6条视频本周消耗≥¥1,000；其中4条高于图拉斯车品旗舰店上周基线，2条回落未列入。增长不等于已证实二次起量。</p>
+          <p id="revivalIntro">按媒介达人账户同素材ID比较相邻两周消耗；上涨是二次起量线索，不等于已经证实二次起量。</p>
         </div>
         <button class="btn btn-primary" onclick="addRevivalItem()">+ 新增起量记录</button>
       </div>
@@ -894,7 +895,7 @@
       <div class="page-head">
         <div>
           <h1>外部情报雷达：TOP20 与对标店铺</h1>
-          <p>看后搜已更新为本店非自营视频；素材指标来自罗盘近7天窗口，对标店铺素材另按周跟进。</p>
+          <p>看后搜使用非自营短视频并按引流商品曝光排序；对标店铺显示罗盘当前可用的最新自然周。</p>
         </div>
         <div class="week-bar">
           <button class="btn" onclick="addTop20()">+ 录入 TOP20</button>
@@ -905,7 +906,7 @@
       <div class="card" style="margin-bottom:18px">
         <div class="card-head">
           <h2>🏆 本店看后搜非自营视频 TOP20（按引流商品曝光排序）</h2>
-          <span>非自营视频 · 引流商品曝光降序（同曝光按观看排序）· 指标11/22—11/28</span>
+          <span id="top20PeriodLabel">非自营短视频 · 按引流商品曝光降序</span>
         </div>
         <div class="table-wrap">
           <table>
@@ -1669,147 +1670,147 @@
   "materials": [
     {
       "id": "dual-7683527682496364607",
-      "creator": "\u5927\u767d\u540c\u5b66\u7684\u5c0f\u7279",
-      "title": "\u6c89\u6d78\u5f0f\u5f00\u7bb1 \u56fe\u62c9\u65af\u89c2\u666f\u9999\u85b0#\u56fe\u62c9\u65af\u8f66\u8f7d\u9999\u85b0 #\u56fe\u62c9\u65af\u89c2\u666f\u9999\u85b0 #\u6c89\u6d78\u5f0f\u5f00\u7bb1 #\u8f66\u8f7d\u9999\u85b0",
-      "media": "\u6b6a\u6b6a",
-      "product": "\u8f66\u8f7d\u597d\u7269",
+      "creator": "大白同学的小特",
+      "title": "沉浸式开箱 图拉斯观景香薰#图拉斯车载香薰 #图拉斯观景香薰 #沉浸式开箱 #车载香薰",
+      "media": "歪歪",
+      "product": "车载好物",
       "spend": 5317.47,
       "orders": 28,
       "roi": 3.61,
       "url": "https://www.douyin.com/video/7683527568099642659",
       "tags": [],
-      "note": "\u7edf\u8ba111.23\u201411.29\uff1b\u4e24\u8d26\u6237\u3001\u5168\u57df+\u4e58\u65b9\uff1b\u4ec5\u7eb3\u5165\u5404\u6237\u5404\u6e20\u9053\u8ba1\u5212\u6d88\u8017\u8d85\u8fc71000\u5143\u7684\u8ba1\u5212\u3002\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97 \u00b7 \u5168\u57df \u00b7 8.17-\u6b6a\u6b6a-\u5927\u767d\u540c\u5b66\u7684\u5c0f\u7279\uff1a\u00a52,224.96\uff1b\u5a92\u4ecb\u8fbe\u4eba \u00b7 \u5168\u57df \u00b7 11.27-\u6b6a\u6b6a-\u5927\u767d\u540c\u5b66\u7684\u5c0f\u7279\uff1a\u00a53,092.51\u3002\u5176\u4f59\u4f4e\u6d88\u8017\u8ba1\u5212\u672a\u7eb3\u5165\u672c\u8f6e\u8303\u56f4\u3002 \u5df2\u6838\u5bf9\u6296\u97f3\u4f5c\u8005\u4e0e\u516c\u5f00\u89c6\u9891\u6587\u6848\uff0c\u76f4\u94fe\u53ef\u6253\u5f00\u3002",
+      "note": "统计11.23—11.29；两账户、全域+乘方；仅纳入各户各渠道计划消耗超过1000元的计划。图拉斯车品旗舰店 · 全域 · 8.17-歪歪-大白同学的小特：¥2,224.96；媒介达人 · 全域 · 11.27-歪歪-大白同学的小特：¥3,092.51。其余低消耗计划未纳入本轮范围。 已核对抖音作者与公开视频文案，直链可打开。",
       "linkVerified": true
     },
     {
       "id": "dual-7680537646850080803",
-      "creator": "\u767b\u767b\u7238",
-      "title": "\u56fe\u62c9\u65af\u65b0\u51fa\u7684\u5c4f\u5e55\u8fb9\u6846\u624b\u673a\u652f\u67b6\uff0c\u65e0\u9700\u9ecf\u80f6\uff0c\u5c4f\u5e55\u90fd\u80fd\u8c03\u8282\uff0c\u89d2\u5ea6\u53ef\u4ee5\u4efb\u610f\u8c03\u8282",
-      "media": "\u6b6a\u6b6a",
-      "product": "\u8f66\u8f7d\u652f\u67b6",
+      "creator": "登登爸",
+      "title": "图拉斯新出的屏幕边框手机支架，无需黏胶，屏幕都能调节，角度可以任意调节",
+      "media": "歪歪",
+      "product": "车载支架",
       "spend": 4757.24,
       "orders": 116,
       "roi": 4.01,
       "url": "https://www.douyin.com/video/7680535716476075250",
       "tags": [],
-      "note": "\u7edf\u8ba111.23\u201411.29\uff1b\u4e24\u8d26\u6237\u3001\u5168\u57df+\u4e58\u65b9\uff1b\u4ec5\u7eb3\u5165\u5404\u6237\u5404\u6e20\u9053\u8ba1\u5212\u6d88\u8017\u8d85\u8fc71000\u5143\u7684\u8ba1\u5212\u3002\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97 \u00b7 \u4e58\u65b9 \u00b7 9.1-\u6b6a\u6b6a-\u767b\u767b\u7238-3.8-\u62a4\u5c4f\uff1a\u00a53,490.17\uff1b\u5a92\u4ecb\u8fbe\u4eba \u00b7 \u4e58\u65b9 \u00b7 11.28-\u6b6a\u6b6a-\u767b\u767b\u7238-\u62a4\u5c4f\uff1a\u00a51,267.07\u3002\u5176\u4f59\u4f4e\u6d88\u8017\u8ba1\u5212\u672a\u7eb3\u5165\u672c\u8f6e\u8303\u56f4\u3002 \u5df2\u6838\u5bf9\u6296\u97f3\u4f5c\u8005\u4e0e\u516c\u5f00\u89c6\u9891\u6587\u6848\uff0c\u76f4\u94fe\u53ef\u6253\u5f00\u3002",
+      "note": "统计11.23—11.29；两账户、全域+乘方；仅纳入各户各渠道计划消耗超过1000元的计划。图拉斯车品旗舰店 · 乘方 · 9.1-歪歪-登登爸-3.8-护屏：¥3,490.17；媒介达人 · 乘方 · 11.28-歪歪-登登爸-护屏：¥1,267.07。其余低消耗计划未纳入本轮范围。 已核对抖音作者与公开视频文案，直链可打开。",
       "linkVerified": true
     },
     {
       "id": "dual-7700524147361972259",
-      "creator": "\u4e1c\u5317\u4eab\u5b50",
-      "title": "\u8bba\u9ad8\u7ea7\u611f\u8fd8\u5f97\u662f\u56fe\u62c9\u65af\u7684\u8f66\u8f7d\u9999\u85b0\uff0c\u8f66\u5185\u5f25\u6f2b\u7740\u6de1\u6de1\u7684\u6e05\u9999\uff0c\u6c1b\u56f4\u611f\u62c9\u6ee1#\u56fe\u62c9\u65af\u8f66\u8f7d\u9999\u85b0 #\u7406\u60f3\u6c7d\u8f66 #\u9999\u85b0",
-      "media": "\u6b6a\u6b6a",
-      "product": "\u8f66\u8f7d\u597d\u7269",
+      "creator": "东北享子",
+      "title": "论高级感还得是图拉斯的车载香薰，车内弥漫着淡淡的清香，氛围感拉满#图拉斯车载香薰 #理想汽车 #香薰",
+      "media": "歪歪",
+      "product": "车载好物",
       "spend": 1342.79,
       "orders": 5,
       "roi": 2.97,
       "url": "https://www.douyin.com/video/7700521722843385130",
       "tags": [],
-      "note": "\u7edf\u8ba111.23\u201411.29\uff1b\u4e24\u8d26\u6237\u3001\u5168\u57df+\u4e58\u65b9\uff1b\u4ec5\u7eb3\u5165\u5404\u6237\u5404\u6e20\u9053\u8ba1\u5212\u6d88\u8017\u8d85\u8fc71000\u5143\u7684\u8ba1\u5212\u3002\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97 \u00b7 \u5168\u57df \u00b7 10.25-\u6b6a\u6b6a-\u4e1c\u5317\u4eab\u5b50-3.23\uff1a\u00a51,342.79\u3002\u5176\u4f59\u4f4e\u6d88\u8017\u8ba1\u5212\u672a\u7eb3\u5165\u672c\u8f6e\u8303\u56f4\u3002 \u5df2\u6838\u5bf9\u6296\u97f3\u4f5c\u8005\u4e0e\u516c\u5f00\u89c6\u9891\u6587\u6848\uff0c\u76f4\u94fe\u53ef\u6253\u5f00\u3002",
+      "note": "统计11.23—11.29；两账户、全域+乘方；仅纳入各户各渠道计划消耗超过1000元的计划。图拉斯车品旗舰店 · 全域 · 10.25-歪歪-东北享子-3.23：¥1,342.79。其余低消耗计划未纳入本轮范围。 已核对抖音作者与公开视频文案，直链可打开。",
       "linkVerified": true
     },
     {
       "id": "dual-7699669730458992681",
-      "creator": "\u5145\u7535\u7684\u9ec4",
-      "title": "\u6b63\u9762\u662f\u78c1\u5438\u65e0\u7ebf\u5145\u7535\uff0c\u80cc\u9762\u662f\u534a\u5bfc\u4f53\u5236\u51b7\u6563\u70ed \u56fe\u62c9\u65af\u65b0\u51fa\u7684\u5236\u51b7\u65e0\u7ebf\u5145\u8f66\u8f7d\u652f\u67b6\uff0c\u518d\u4e5f\u4e0d\u7528\u62c5\u5fc3\u624b\u673a\u5145\u7535\u53d1\u70eb\u4e86 #\u7279\u65af\u62c9\u624b\u673a\u652f\u67b6 #\u8f66\u8f7d\u624b\u673a\u652f\u67b6 #\u8f66\u8f7d\u652f\u67b6 #\u8f66\u673a\u624b\u673a\u652f\u67b6 #\u56fe\u62c9\u65af\u624b\u673a\u652f\u67b6",
-      "media": "\u79cb\u79cb",
-      "product": "\u8f66\u8f7d\u652f\u67b6",
+      "creator": "充电的黄",
+      "title": "正面是磁吸无线充电，背面是半导体制冷散热 图拉斯新出的制冷无线充车载支架，再也不用担心手机充电发烫了 #特斯拉手机支架 #车载手机支架 #车载支架 #车机手机支架 #图拉斯手机支架",
+      "media": "秋秋",
+      "product": "车载支架",
       "spend": 1077.98,
       "orders": 10,
       "roi": 3.53,
       "url": "https://www.douyin.com/video/7699438148577957734",
       "tags": [],
-      "note": "\u7edf\u8ba111.23\u201411.29\uff1b\u4e24\u8d26\u6237\u3001\u5168\u57df+\u4e58\u65b9\uff1b\u4ec5\u7eb3\u5165\u5404\u6237\u5404\u6e20\u9053\u8ba1\u5212\u6d88\u8017\u8d85\u8fc71000\u5143\u7684\u8ba1\u5212\u3002\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97 \u00b7 \u5168\u57df \u00b7 10.10-5-\u5145\u7535\u7684\u9ec4-\u79cb\u79cb\uff1a\u00a51,077.98\u3002\u5176\u4f59\u4f4e\u6d88\u8017\u8ba1\u5212\u672a\u7eb3\u5165\u672c\u8f6e\u8303\u56f4\u3002 \u5df2\u6838\u5bf9\u6296\u97f3\u4f5c\u8005\u4e0e\u516c\u5f00\u89c6\u9891\u6587\u6848\uff0c\u76f4\u94fe\u53ef\u6253\u5f00\u3002",
+      "note": "统计11.23—11.29；两账户、全域+乘方；仅纳入各户各渠道计划消耗超过1000元的计划。图拉斯车品旗舰店 · 全域 · 10.10-5-充电的黄-秋秋：¥1,077.98。其余低消耗计划未纳入本轮范围。 已核对抖音作者与公开视频文案，直链可打开。",
       "linkVerified": true
     },
     {
       "id": "dual-7709448221065936936",
-      "creator": "\u5b9d\u54e5\u683c\u5c40",
-      "title": "\u6ca1\u5fcd\u4f4f~\u7792\u7740\u5ab3\u5987\u4e70\u4e86\u4e2a\u56fe\u62c9\u65af\u7684\u89c2\u666f\u8f66\u8f7d\u9999\u85b0\uff01 #\u8f66\u8f7d\u9999\u85b0 #\u56fe\u62c9\u65af\u89c2\u666f\u9999\u85b0 #\u9001\u670b\u53cb\u7684\u793c\u7269 #\u8f66\u8f7d\u597d\u7269\u5206\u4eab #\u5f00\u7bb1",
-      "media": "\u79cb\u79cb",
-      "product": "\u8f66\u8f7d\u597d\u7269",
+      "creator": "宝哥格局",
+      "title": "没忍住~瞒着媳妇买了个图拉斯的观景车载香薰！ #车载香薰 #图拉斯观景香薰 #送朋友的礼物 #车载好物分享 #开箱",
+      "media": "秋秋",
+      "product": "车载好物",
       "spend": 1063.39,
       "orders": 5,
       "roi": 2.81,
       "url": "https://www.douyin.com/video/7709443838615637291",
       "tags": [],
-      "note": "\u7edf\u8ba111.23\u201411.29\uff1b\u4e24\u8d26\u6237\u3001\u5168\u57df+\u4e58\u65b9\uff1b\u4ec5\u7eb3\u5165\u5404\u6237\u5404\u6e20\u9053\u8ba1\u5212\u6d88\u8017\u8d85\u8fc71000\u5143\u7684\u8ba1\u5212\u3002\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97 \u00b7 \u5168\u57df \u00b7 11.18-3-\u5b9d\u54e5\u683c\u5c40-\u79cb\u79cb\uff1a\u00a51,063.39\u3002\u5176\u4f59\u4f4e\u6d88\u8017\u8ba1\u5212\u672a\u7eb3\u5165\u672c\u8f6e\u8303\u56f4\u3002 \u5df2\u6838\u5bf9\u6296\u97f3\u4f5c\u8005\u4e0e\u516c\u5f00\u89c6\u9891\u6587\u6848\uff0c\u76f4\u94fe\u53ef\u6253\u5f00\u3002",
+      "note": "统计11.23—11.29；两账户、全域+乘方；仅纳入各户各渠道计划消耗超过1000元的计划。图拉斯车品旗舰店 · 全域 · 11.18-3-宝哥格局-秋秋：¥1,063.39。其余低消耗计划未纳入本轮范围。 已核对抖音作者与公开视频文案，直链可打开。",
       "linkVerified": true
     },
     {
       "id": "dual-7679490493868703744",
-      "creator": "\u5c0f\u8d75\u7684\u7115\u65b03",
-      "title": "\u56fe\u62c9\u65af\u65b0\u51fa\u7684\u5c4f\u5e55\u8fb9\u6846\u624b\u673a\u652f\u67b6\uff0c\u4e0d\u5361\u51fa\u98ce\u53e3\uff0c\u4e0d\u7528\u7c98\u80f6\uff0c\u89d2\u5ea6\u53ef\u4ee5\u4efb\u610f\u8c03\u8282\uff0c\u771f\u7684\u597d\u770b\u53c8\u5b9e\u7528#\u56fe\u62c9\u65af#\u56fe\u62c9\u65af\u624b\u673a\u8f66\u8f7d\u652f\u67b6 #\u7279\u65af\u62c9#\u65b0\u8f66\u5fc5\u5907",
-      "media": "\u6b6a\u6b6a",
-      "product": "\u8f66\u8f7d\u652f\u67b6",
+      "creator": "小赵的焕新3",
+      "title": "图拉斯新出的屏幕边框手机支架，不卡出风口，不用粘胶，角度可以任意调节，真的好看又实用#图拉斯#图拉斯手机车载支架 #特斯拉#新车必备",
+      "media": "歪歪",
+      "product": "车载支架",
       "spend": 1040.43,
       "orders": 20,
       "roi": 3.34,
       "url": "https://www.douyin.com/video/7680279497300227427",
       "tags": [],
-      "note": "\u7edf\u8ba111.23\u201411.29\uff1b\u4e24\u8d26\u6237\u3001\u5168\u57df+\u4e58\u65b9\uff1b\u4ec5\u7eb3\u5165\u5404\u6237\u5404\u6e20\u9053\u8ba1\u5212\u6d88\u8017\u8d85\u8fc71000\u5143\u7684\u8ba1\u5212\u3002\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97 \u00b7 \u4e58\u65b9 \u00b7 8.23-\u6b6a\u6b6a-\u5c0f\u8d75\u7684\u7115\u65b03--\u62a4\u5c4f\uff1a\u00a51,040.43\u3002\u5176\u4f59\u4f4e\u6d88\u8017\u8ba1\u5212\u672a\u7eb3\u5165\u672c\u8f6e\u8303\u56f4\u3002 \u5df2\u6838\u5bf9\u6296\u97f3\u4f5c\u8005\u4e0e\u516c\u5f00\u89c6\u9891\u6587\u6848\uff0c\u76f4\u94fe\u53ef\u6253\u5f00\u3002",
+      "note": "统计11.23—11.29；两账户、全域+乘方；仅纳入各户各渠道计划消耗超过1000元的计划。图拉斯车品旗舰店 · 乘方 · 8.23-歪歪-小赵的焕新3--护屏：¥1,040.43。其余低消耗计划未纳入本轮范围。 已核对抖音作者与公开视频文案，直链可打开。",
       "linkVerified": true
     }
   ],
   "revivals": [
     {
       "id": "7683527682496364607",
-      "title": "\u6c89\u6d78\u5f0f\u5f00\u7bb1 \u56fe\u62c9\u65af\u89c2\u666f\u9999\u85b0#\u56fe\u62c9\u65af\u8f66\u8f7d\u9999\u85b0 #\u56fe\u62c9\u65af\u89c2\u666f\u9999\u85b0 #\u6c89\u6d78\u5f0f\u5f00\u7bb1 #\u8f66\u8f7d\u9999\u85b0",
-      "account": "\u5927\u767d\u540c\u5b66\u7684\u5c0f\u7279",
-      "media": "\u6b6a\u6b6a",
-      "date": "11.23\u201411.29",
-      "product": "\u8f66\u8f7d\u9999\u85b0",
+      "title": "沉浸式开箱 图拉斯观景香薰#图拉斯车载香薰 #图拉斯观景香薰 #沉浸式开箱 #车载香薰",
+      "account": "大白同学的小特",
+      "media": "歪歪",
+      "date": "11.23—11.29",
+      "product": "车载香薰",
       "plans": [
-        "\u5168\u57df\uff5c\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff1a8.17-\u6b6a\u6b6a-\u5927\u767d\u540c\u5b66\u7684\u5c0f\u7279\uff08ID 1873752654270528\uff09",
-        "\u5168\u57df\uff5c\u5a92\u4ecb\u8fbe\u4eba\uff1a11.27-\u6b6a\u6b6a-\u5927\u767d\u540c\u5b66\u7684\u5c0f\u7279\uff08ID 1882975392639179\uff09"
+        "全域｜图拉斯车品旗舰店：8.17-歪歪-大白同学的小特（ID 1873752654270528）",
+        "全域｜媒介达人：11.27-歪歪-大白同学的小特（ID 1882975392639179）"
       ],
-      "clue": "\u7d20\u6750ID 7683527682496364607\u3002\u672c\u5468\u6309\u7d20\u6750ID\u5408\u5e76\uff1a\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\u5168\u57df \u00a52,224.96 + \u5a92\u4ecb\u8fbe\u4eba\u5168\u57df \u00a53,092.51 = \u00a55,317.47\uff1b\u4e0a\u5468\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\u5168\u57df \u00a53,257.16\u3002\u7edf\u8ba1\u8303\u56f4\u4e3a\u4e24\u8d26\u6237\u3001\u5168\u57df\u4e0e\u4e58\u65b9\u5404\u81ea\u6d88\u8017\u524d10\u8ba1\u5212\u3002",
-      "growthLabel": "11.16\u201411.22\uff08\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff09\u2192 11.23\u201411.29\uff08\u4e24\u6237\u5168\u57df/\u4e58\u65b9\u524d10\uff09",
-      "growth": "\u6d88\u8017 \u00a53,257.16 \u2192 \u00a55,317.47\uff0c\u4e0a\u6da8 63.3%\uff1b\u51c0\u6210\u4ea4\u8ba2\u5355 16 \u2192 24 \u5355\u3002",
+      "clue": "素材ID 7683527682496364607。本周按素材ID合并：图拉斯车品旗舰店全域 ¥2,224.96 + 媒介达人全域 ¥3,092.51 = ¥5,317.47；上周图拉斯车品旗舰店全域 ¥3,257.16。统计范围为两账户、全域与乘方各自消耗前10计划。",
+      "growthLabel": "11.16—11.22（图拉斯车品旗舰店）→ 11.23—11.29（两户全域/乘方前10）",
+      "growth": "消耗 ¥3,257.16 → ¥5,317.47，上涨 63.3%；净成交订单 16 → 24 单。",
       "images": []
     },
     {
       "id": "7680537646850080803",
-      "title": "\u56fe\u62c9\u65af\u65b0\u51fa\u7684\u5c4f\u5e55\u8fb9\u6846\u624b\u673a\u652f\u67b6\uff0c\u65e0\u9700\u9ecf\u80f6\uff0c\u5c4f\u5e55\u90fd\u80fd\u8c03\u8282\uff0c\u89d2\u5ea6\u53ef\u4ee5\u4efb\u610f\u8c03\u8282",
-      "account": "\u767b\u767b\u7238",
-      "media": "\u6b6a\u6b6a",
-      "date": "11.23\u201411.29",
-      "product": "\u8f66\u8f7d\u652f\u67b6",
+      "title": "图拉斯新出的屏幕边框手机支架，无需黏胶，屏幕都能调节，角度可以任意调节",
+      "account": "登登爸",
+      "media": "歪歪",
+      "date": "11.23—11.29",
+      "product": "车载支架",
       "plans": [
-        "\u4e58\u65b9\uff5c\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff1a9.1-\u6b6a\u6b6a-\u767b\u767b\u7238-3.8-\u62a4\u5c4f\uff08ID 1875131275163708\uff09",
-        "\u4e58\u65b9\uff5c\u5a92\u4ecb\u8fbe\u4eba\uff1a11.28-\u6b6a\u6b6a-\u767b\u767b\u7238-\u62a4\u5c4f\uff08ID 1883072029534263)"
+        "乘方｜图拉斯车品旗舰店：9.1-歪歪-登登爸-3.8-护屏（ID 1875131275163708）",
+        "乘方｜媒介达人：11.28-歪歪-登登爸-护屏（ID 1883072029534263)"
       ],
-      "clue": "\u7d20\u6750ID 7680537646850080803\u3002\u672c\u5468\u6309\u7d20\u6750ID\u5408\u5e76\uff1a\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\u4e58\u65b9 \u00a53,490.17 + \u5a92\u4ecb\u8fbe\u4eba\u4e58\u65b9 \u00a51,267.07 = \u00a54,757.24\uff1b\u4e0a\u5468\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\u4e58\u65b9 \u00a5856.12\u3002\u7edf\u8ba1\u8303\u56f4\u4e3a\u4e24\u8d26\u6237\u3001\u5168\u57df\u4e0e\u4e58\u65b9\u5404\u81ea\u6d88\u8017\u524d10\u8ba1\u5212\u3002",
-      "growthLabel": "11.16\u201411.22\uff08\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff09\u2192 11.23\u201411.29\uff08\u4e24\u6237\u5168\u57df/\u4e58\u65b9\u524d10\uff09",
-      "growth": "\u6d88\u8017 \u00a5856.12 \u2192 \u00a54,757.24\uff0c\u4e0a\u6da8 455.7%\uff1b\u51c0\u6210\u4ea4\u8ba2\u5355 21 \u2192 115 \u5355\u3002",
+      "clue": "素材ID 7680537646850080803。本周按素材ID合并：图拉斯车品旗舰店乘方 ¥3,490.17 + 媒介达人乘方 ¥1,267.07 = ¥4,757.24；上周图拉斯车品旗舰店乘方 ¥856.12。统计范围为两账户、全域与乘方各自消耗前10计划。",
+      "growthLabel": "11.16—11.22（图拉斯车品旗舰店）→ 11.23—11.29（两户全域/乘方前10）",
+      "growth": "消耗 ¥856.12 → ¥4,757.24，上涨 455.7%；净成交订单 21 → 115 单。",
       "images": []
     },
     {
       "id": "7700524147361972259",
-      "title": "\u8bba\u9ad8\u7ea7\u611f\u8fd8\u5f97\u662f\u56fe\u62c9\u65af\u7684\u8f66\u8f7d\u9999\u85b0\uff0c\u8f66\u5185\u5f25\u6f2b\u7740\u6de1\u6de1\u7684\u6e05\u9999\uff0c\u6c1b\u56f4\u611f\u62c9\u6ee1#\u56fe\u62c9\u65af\u8f66\u8f7d\u9999\u85b0 #\u7406\u60f3\u6c7d\u8f66 #\u9999\u85b0",
-      "account": "\u4e1c\u5317\u4eab\u5b50",
-      "media": "\u6b6a\u6b6a",
-      "date": "11.23\u201411.29",
-      "product": "\u8f66\u8f7d\u9999\u85b0",
+      "title": "论高级感还得是图拉斯的车载香薰，车内弥漫着淡淡的清香，氛围感拉满#图拉斯车载香薰 #理想汽车 #香薰",
+      "account": "东北享子",
+      "media": "歪歪",
+      "date": "11.23—11.29",
+      "product": "车载香薰",
       "plans": [
-        "\u5168\u57df\uff5c\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff1a10.25-\u6b6a\u6b6a-\u4e1c\u5317\u4eab\u5b50-3.23\uff08ID 1880010822697209\uff09"
+        "全域｜图拉斯车品旗舰店：10.25-歪歪-东北享子-3.23（ID 1880010822697209）"
       ],
-      "clue": "\u7d20\u6750ID 7700524147361972259\u3002\u672c\u5468\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\u5168\u57df\u8ba1\u5212\u6d88\u8017 \u00a51,342.79\uff1b\u4e0a\u5468\u540c\u5e97\u5168\u57df \u00a51,082.49\u3002\u7edf\u8ba1\u8303\u56f4\u4e3a\u4e24\u8d26\u6237\u3001\u5168\u57df\u4e0e\u4e58\u65b9\u5404\u81ea\u6d88\u8017\u524d10\u8ba1\u5212\u3002",
-      "growthLabel": "11.16\u201411.22\uff08\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff09\u2192 11.23\u201411.29\uff08\u4e24\u6237\u5168\u57df/\u4e58\u65b9\u524d10\uff09",
-      "growth": "\u6d88\u8017 \u00a51,082.49 \u2192 \u00a51,342.79\uff0c\u4e0a\u6da8 24.0%\uff1b\u51c0\u6210\u4ea4\u8ba2\u5355 3 \u2192 5 \u5355\u3002",
+      "clue": "素材ID 7700524147361972259。本周图拉斯车品旗舰店全域计划消耗 ¥1,342.79；上周同店全域 ¥1,082.49。统计范围为两账户、全域与乘方各自消耗前10计划。",
+      "growthLabel": "11.16—11.22（图拉斯车品旗舰店）→ 11.23—11.29（两户全域/乘方前10）",
+      "growth": "消耗 ¥1,082.49 → ¥1,342.79，上涨 24.0%；净成交订单 3 → 5 单。",
       "images": []
     },
     {
-      "account": "\u5b9d\u54e5\u683c\u5c40",
-      "media": "\u79cb\u79cb",
-      "product": "\u8f66\u8f7d\u9999\u85b0",
-      "date": "11.23\u201411.29",
-      "growth": "\u6d88\u8017 \u00a5391.84 \u2192 \u00a51,063.39\uff0c\u4e0a\u6da8 171.4%\uff1b\u51c0\u6210\u4ea4\u8ba2\u5355 1 \u2192 5 \u5355\u3002",
-      "growthLabel": "11.16\u201411.22\uff08\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff09\u2192 11.23\u201411.29\uff08\u4e24\u6237\u5168\u57df/\u4e58\u65b9\u524d10\uff09",
-      "clue": "\u7d20\u6750ID 7709448221065936936\u3002\u672c\u5468\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\u5168\u57df\u8ba1\u5212\u6d88\u8017 \u00a51,063.39\uff1b\u4e0a\u5468\u540c\u4e00\u8ba1\u5212\u7d20\u6750\u6d88\u8017 \u00a5391.84\u3002\u7edf\u8ba1\u8303\u56f4\u4e3a\u4e24\u8d26\u6237\u3001\u5168\u57df\u4e0e\u4e58\u65b9\u5404\u81ea\u6d88\u8017\u524d10\u8ba1\u5212\u3002",
+      "account": "宝哥格局",
+      "media": "秋秋",
+      "product": "车载香薰",
+      "date": "11.23—11.29",
+      "growth": "消耗 ¥391.84 → ¥1,063.39，上涨 171.4%；净成交订单 1 → 5 单。",
+      "growthLabel": "11.16—11.22（图拉斯车品旗舰店）→ 11.23—11.29（两户全域/乘方前10）",
+      "clue": "素材ID 7709448221065936936。本周图拉斯车品旗舰店全域计划消耗 ¥1,063.39；上周同一计划素材消耗 ¥391.84。统计范围为两账户、全域与乘方各自消耗前10计划。",
       "plans": [
-        "\u5168\u57df\uff5c\u56fe\u62c9\u65af\u8f66\u54c1\u65d7\u8230\u5e97\uff1a11.18-3-\u5b9d\u54e5\u683c\u5c40-\u79cb\u79cb\uff08ID 1882189538123095\uff09"
+        "全域｜图拉斯车品旗舰店：11.18-3-宝哥格局-秋秋（ID 1882189538123095）"
       ],
       "id": "7709448221065936936",
       "images": []
@@ -1819,143 +1820,143 @@
     {
       "id": 48001,
       "rank": 1,
-      "title": "\u8c01\u61c2\u5b83\u7684\u6c1b\u56f4\u611f\u5440#\u542c\u5c71\u6708\u8f66\u8f7d\u9999\u85b0",
-      "creator": "\u7406\u60f3\u4e09\u5de1",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "谁懂它的氛围感呀#听山月车载香薰",
+      "creator": "理想三巡",
+      "type": "短视频",
       "published": "2026/11/09",
       "url": "https://www.douyin.com/video/7706146278744951955",
       "videoId": "7706146278744951955",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 681 \u4eba",
-      "hook": "\u89c2\u770b 92.07\u4e07 \u00b7 \u6210\u4ea4 1 \u4eba \u00b7 \u53d1\u5e03 2026/11/09",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 681 人",
+      "hook": "观看 92.07万 · 成交 1 人 · 发布 2026/11/09",
       "orders": 1,
       "exposure": "681",
-      "views": "92.07\u4e07"
+      "views": "92.07万"
     },
     {
       "id": 48002,
       "rank": 2,
-      "title": "\u6ca1\u4eba\u4e70\u6211\u5c31\u81ea\u5df1\u4e70\uff0c\u8d35\u662f\u8d35\u4e86\u4e9b\uff0c\u4f46\u5b83\u771f\u7684\u8d85\u6709\u6c1b\u56f4\u611f#\u542c\u5c71\u6708\u8f66\u8f7d\u9999\u85b0",
-      "creator": "\u54c8\u5409\u7c73",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "没人买我就自己买，贵是贵了些，但它真的超有氛围感#听山月车载香薰",
+      "creator": "哈吉米",
+      "type": "短视频",
       "published": "2026/11/05",
       "url": "https://www.douyin.com/video/7704592431615359714",
       "videoId": "7704592431615359714",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 321 \u4eba",
-      "hook": "\u89c2\u770b 25.16\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/05",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 321 人",
+      "hook": "观看 25.16万 · 成交 0 人 · 发布 2026/11/05",
       "orders": 0,
       "exposure": "321",
-      "views": "25.16\u4e07"
+      "views": "25.16万"
     },
     {
       "id": 48003,
       "rank": 3,
-      "title": "\u56db\u6708\u9f84\u5b9d\u5988\u4e0d\u5e26\u5a03\u7684\u4e09\u4e2a\u5c0f\u65f6\u90fd\u5e72\u4e86\u4e9b\u4ec0\u4e48#\u5b9d\u5988\u65e5\u5e38",
-      "creator": "\u96c5\u6b23\uff08\u4ea7\u540e\u6062\u590d\u671f\uff09",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "四月龄宝妈不带娃的三个小时都干了些什么#宝妈日常",
+      "creator": "雅欣（产后恢复期）",
+      "type": "短视频",
       "published": "2026/11/23",
       "url": "https://www.douyin.com/video/7711268136197327587",
       "videoId": "7711268136197327587",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 275 \u4eba",
-      "hook": "\u89c2\u770b 3.35\u4e07 \u00b7 \u6210\u4ea4 1 \u4eba \u00b7 \u53d1\u5e03 2026/11/23",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 275 人",
+      "hook": "观看 3.35万 · 成交 1 人 · 发布 2026/11/23",
       "orders": 1,
       "exposure": "275",
-      "views": "3.35\u4e07"
+      "views": "3.35万"
     },
     {
       "id": 48004,
       "rank": 4,
-      "title": "\u751f\u6d3b\u6709\u563b\u54c8\uff01#\u65b0\u5947\u73a9\u610f\u513f\u6536\u85cf\u5bb6 #\u6bcf\u4e00\u4ef6\u73a9\u5177\u90fd\u6709\u7075\u9b42 #\u65b0\u5947\u7279\u624b\u4f5c #\u5343\u5947\u767e\u602a\u7684\u73a9\u5177",
-      "creator": "\u88ab\u4f4e\u4f30\u7684\u5b9d\u85cf\u535a\u4e3b",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "生活有嘻哈！#新奇玩意儿收藏家 #每一件玩具都有灵魂 #新奇特手作 #千奇百怪的玩具",
+      "creator": "被低估的宝藏博主",
+      "type": "短视频",
       "published": "2026/11/20",
       "url": "https://www.douyin.com/video/7710134226691174499",
       "videoId": "7710134226691174499",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 225 \u4eba",
-      "hook": "\u89c2\u770b 53.47\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/20",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 225 人",
+      "hook": "观看 53.47万 · 成交 0 人 · 发布 2026/11/20",
       "orders": 0,
       "exposure": "225",
-      "views": "53.47\u4e07"
+      "views": "53.47万"
     },
     {
       "id": 48005,
       "rank": 5,
-      "title": "\u4f60\u4eec\u90fd\u5728\u8f66\u91cc\u9762\u653e\u4e00\u4e9b\u4ec0\u4e48\u5440\uff1f \u80fd\u4e0d\u80fd\u8ba9\u6211\u4e5f\u770b\u4e00\u770b\uff1f#\u7ea2\u65d7H5 #\u9a7e\u9a76\u8231\u7b2c\u4e00\u89c6\u89d2 #\u770b\u770b\u5404\u4f4d\u7684\u8f66 #\u8c6a\u534e\u6c1b\u56f4\u62ff\u634f\u4e86 #\u81ea\u5e26bgm\u7684\u8f66",
-      "creator": "\u7279\u9c81\u7684H5\ud83d\ude97",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "你们都在车里面放一些什么呀？ 能不能让我也看一看？#红旗H5 #驾驶舱第一视角 #看看各位的车 #豪华氛围拿捏了 #自带bgm的车",
+      "creator": "特鲁的H5🚗",
+      "type": "短视频",
       "published": "2026/11/25",
       "url": "https://www.douyin.com/video/7712007848301215834",
       "videoId": "7712007848301215834",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 149 \u4eba",
-      "hook": "\u89c2\u770b 11.1\u4e07 \u00b7 \u6210\u4ea4 1 \u4eba \u00b7 \u53d1\u5e03 2026/11/25",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 149 人",
+      "hook": "观看 11.1万 · 成交 1 人 · 发布 2026/11/25",
       "orders": 1,
       "exposure": "149",
-      "views": "11.1\u4e07"
+      "views": "11.1万"
     },
     {
       "id": 48006,
       "rank": 6,
-      "title": "\u5f53\u4f60\u4e0b\u73ed\u5750\u8fdb\u8fd9\u53f0\u8f66 \u8fd9\u4e00\u523b\u5df2\u7ecf\u503c25\u4e07\u4e86#\u7406\u60f3i6 #\u7406\u60f3\u6c7d\u8f66 #\u5f00\u8f66\u7b2c\u4e00\u89c6\u89d2",
-      "creator": "\u5c0f\u9ec4\u7684\u65b0i6",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "当你下班坐进这台车 这一刻已经值25万了#理想i6 #理想汽车 #开车第一视角",
+      "creator": "小黄的新i6",
+      "type": "短视频",
       "published": "2026/11/19",
       "url": "https://www.douyin.com/video/7709856960778258161",
       "videoId": "7709856960778258161",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 91 \u4eba",
-      "hook": "\u89c2\u770b 25.91\u4e07 \u00b7 \u6210\u4ea4 1 \u4eba \u00b7 \u53d1\u5e03 2026/11/19",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 91 人",
+      "hook": "观看 25.91万 · 成交 1 人 · 发布 2026/11/19",
       "orders": 1,
       "exposure": "91",
-      "views": "25.91\u4e07"
+      "views": "25.91万"
     },
     {
       "id": 48007,
       "rank": 7,
-      "title": "\u5b66\u8336VLOG Day.19 \u9080\u56fd\u5bb6\u4e00\u7ea7\u8bc4\u8336\u5e08\u5171\u540c\u54c1\u9274#\u6f6e\u7238\u5c0f\u9f99\u54e5 \u5e26\u8d27\u7684\u5b89\u80dc\u8317\u8336\u5ca9\u8089\u6842\uff0c\u5168\u7a0b\u771f\u5b9e\u8bb0\u5f55\uff0c\u4e0d\u5439\u4e0d\u9ed1\uff0c\u53ea\u5206\u4eab\u54c1\u9274\u8005\u4e3b\u89c2\u771f\u5b9e\u611f\u53d7\uff0c\u53e6\uff0c\u6765\u6211\u7fa4\u91cc\u627e#\u8304\u5927\u70ae \u7684\u8981\u4e48\u522b\u6765\uff0c\u8981\u4e48\u522b\u8d70#\u8001\u90a3\u560e\u54c8\u53bb #\u53ec\u5524\u8336\u53cb #\u771f\u5b9e\u751f\u6d3b\u5206\u4eab\u8ba1\u5212 @\u6296\u97f3\u5c0f\u52a9\u624b @DOU+\u5c0f\u52a9\u624b @DOU+\u4e0a\u70ed\u95e8",
-      "creator": "\u8001\u90a3\u560e\u54c8\u53bb",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "学茶VLOG Day.19 邀国家一级评茶师共同品鉴#潮爸小龙哥 带货的安胜茗茶岩肉桂，全程真实记录，不吹不黑，只分享品鉴者主观真实感受，另，来我群里找#茄大炮 的要么别来，要么别走#老那嘎哈去 #召唤茶友 #真实生活分享计划 @抖音小助手 @DOU+小助手 @DOU+上热门",
+      "creator": "老那嘎哈去",
+      "type": "短视频",
       "published": "2026/11/25",
       "url": "https://www.douyin.com/video/7711926106278602681",
       "videoId": "7711926106278602681",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 73 \u4eba",
-      "hook": "\u89c2\u770b 103.76\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/25",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 73 人",
+      "hook": "观看 103.76万 · 成交 0 人 · 发布 2026/11/25",
       "orders": 0,
       "exposure": "73",
-      "views": "103.76\u4e07"
+      "views": "103.76万"
     },
     {
       "id": 48008,
       "rank": 8,
-      "title": "\u6211\u4e4b\u524d\u603b\u8bf4\u65e0\u7231\u6216\u8bb8\u4f1a\u66f4\u8f7b\u677e \u53ef\u76f4\u5230\u6211\u771f\u6b63\u9047\u5230\u4e86\u4e00\u4e2a\u6bd4\u81ea\u5df1\u8fd8\u7231\u6211\u7684\u604b\u4eba \u624d\u77e5\u9053\u7231\u8ba9\u4eba\u5e78\u798f#\u5965\u8feaa6l #\u571f\u8c61\u548c\u706b\u8c61 #\u6de1\u6de1\u7684\u5e78\u798f #\u7231\u80fd\u8ba9\u4eba\u957f\u51fa\u65b0\u7684\u8840\u8089#\u56fe\u62c9\u65af\u89c2\u666f\u9999\u85b0",
-      "creator": "\u8d3e\u6cfc\u6cfc",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "我之前总说无爱或许会更轻松 可直到我真正遇到了一个比自己还爱我的恋人 才知道爱让人幸福#奥迪a6l #土象和火象 #淡淡的幸福 #爱能让人长出新的血肉#图拉斯观景香薰",
+      "creator": "贾泼泼",
+      "type": "短视频",
       "published": "2026/10/23",
       "url": "https://www.douyin.com/video/7699804120354751114",
       "videoId": "7699804120354751114",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 62 \u4eba",
-      "hook": "\u89c2\u770b 7,836 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/10/23",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 62 人",
+      "hook": "观看 7,836 · 成交 0 人 · 发布 2026/10/23",
       "orders": 0,
       "exposure": "62",
       "views": "7,836"
@@ -1963,17 +1964,17 @@
     {
       "id": 48009,
       "rank": 9,
-      "title": "\u6211\u4e5f\u60f3\u8981 #\u7279\u65af\u62c9 #\u624b\u529e #\u9999\u85b0",
-      "creator": "\u4eba\u95f4\u65e0\u4e8b\u4eba",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "我也想要 #特斯拉 #手办 #香薰",
+      "creator": "人间无事人",
+      "type": "短视频",
       "published": "2026/10/20",
       "url": "https://www.douyin.com/video/7698665719583760742",
       "videoId": "7698665719583760742",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 58 \u4eba",
-      "hook": "\u89c2\u770b 9,507 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/10/20",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 58 人",
+      "hook": "观看 9,507 · 成交 0 人 · 发布 2026/10/20",
       "orders": 0,
       "exposure": "58",
       "views": "9,507"
@@ -1981,17 +1982,17 @@
     {
       "id": 48010,
       "rank": 10,
-      "title": "\u6211\u89c9\u5f97\u56fe\u62c9\u65af\u7684\u9999\u718f\u7528\u7740\u8fd8\u633a\u4e0d\u9519\u3002\u8001\u5988\u6700\u95fb\u4e0d\u5f97\u9999\u85b0\u4f1a\u6655\u8f66\uff0c\u8fd9\u6b3e\u7528\u4e86\u4e5f\u4e0d\u6655\u8f66\uff0c\u6c1b\u56f4\u611f\u62c9\u6ee1#\u65e0\u7259\u4ed4\u6446\u4ef6 #",
-      "creator": "\u5c0f\u6d77\u72ee\ud83e\udd81",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "我觉得图拉斯的香熏用着还挺不错。老妈最闻不得香薰会晕车，这款用了也不晕车，氛围感拉满#无牙仔摆件 #",
+      "creator": "小海狮🦁",
+      "type": "短视频",
       "published": "2026/11/13",
       "url": "https://www.douyin.com/video/7707673566929665384",
       "videoId": "7707673566929665384",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 57 \u4eba",
-      "hook": "\u89c2\u770b 1,709 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/13",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 57 人",
+      "hook": "观看 1,709 · 成交 0 人 · 发布 2026/11/13",
       "orders": 0,
       "exposure": "57",
       "views": "1,709"
@@ -1999,161 +2000,161 @@
     {
       "id": 48011,
       "rank": 11,
-      "title": "\u81ea\u52a8\u9999\u6c1b\u70e7\u7126\u5192\u70df \u4e09\u767e\u591a\u4e70\u7684\u81ea\u52a8\u9999\u6c1b\u70e7\u7126\u5192\u70df\u4e86\uff0c\u8054\u7cfb\u5546\u5bb6\u53ea\u6362\u4e0d\u9000\u3002\u7ed9\u6211\u4e2a\u65b0\u7684\u4e5f\u4e0d\u6562\u7528\u5440\uff0c\u8f66\u70e7\u4e86\u81ea\u5df1\u8d54\u5417\uff1f#\u6652\u6652\u4f60\u4eec\u8f66\u91cc\u7528\u7684\u4ec0\u4e48\u9999\u85b0 #\u8f66\u8f7d\u9999\u85b0",
-      "creator": "\u8d75\u8d22\u732by.",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "自动香氛烧焦冒烟 三百多买的自动香氛烧焦冒烟了，联系商家只换不退。给我个新的也不敢用呀，车烧了自己赔吗？#晒晒你们车里用的什么香薰 #车载香薰",
+      "creator": "赵财猫y.",
+      "type": "短视频",
       "published": "2026/11/04",
       "url": "https://www.douyin.com/video/7704185032265747577",
       "videoId": "7704185032265747577",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 42 \u4eba",
-      "hook": "\u89c2\u770b 2.98\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/04",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 42 人",
+      "hook": "观看 2.98万 · 成交 0 人 · 发布 2026/11/04",
       "orders": 0,
       "exposure": "42",
-      "views": "2.98\u4e07"
+      "views": "2.98万"
     },
     {
       "id": 48012,
       "rank": 12,
-      "title": "iphoneduo\u9002\u914d#iphoneduo #\u7279\u65af\u62c9",
-      "creator": "\u9510\u4f1f\u54e5\uff08\u65b0\u624b\u60f3\u521b\u4e1a\uff09",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "iphoneduo适配#iphoneduo #特斯拉",
+      "creator": "锐伟哥（新手想创业）",
+      "type": "短视频",
       "published": "2026/10/26",
       "url": "https://www.douyin.com/video/7700650743477590671",
       "videoId": "7700650743477590671",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 39 \u4eba",
-      "hook": "\u89c2\u770b 8.56\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/10/26",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 39 人",
+      "hook": "观看 8.56万 · 成交 0 人 · 发布 2026/10/26",
       "orders": 0,
       "exposure": "39",
-      "views": "8.56\u4e07"
+      "views": "8.56万"
     },
     {
       "id": 48013,
       "rank": 13,
-      "title": "\u4e70\u4e70\u4e70\u7684\u65e5\u5b50\u5929\u5929\u6536\u5feb\u9012 \u56fe\u62c9\u65af\u7684\u819c \u624b\u673a\u58f3\u90fd\u5230\u4e86\uff01\u90fd\u5f88\u6ee1\u610f\uff01#\u56fe\u62c9\u65af\u534e\u4e3a\u624b\u673a\u58f3 #\u56fe\u62c9\u65af\u534e\u4e3a\u94a2\u5316\u819c #\u534e\u4e3a\u9614\u76f4\u677f #\u534e\u4e3apuraxview #\u5973\u751f\u4e70\u70b9\u624b\u673a\u58f3\u600e\u4e48\u4e86",
-      "creator": "\u5954\u8dd1\u7684Mo",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "买买买的日子天天收快递 图拉斯的膜 手机壳都到了！都很满意！#图拉斯华为手机壳 #图拉斯华为钢化膜 #华为阔直板 #华为puraxview #女生买点手机壳怎么了",
+      "creator": "奔跑的Mo",
+      "type": "短视频",
       "published": "2026/11/09",
       "url": "https://www.douyin.com/video/7706053006002258022",
       "videoId": "7706053006002258022",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 35 \u4eba",
-      "hook": "\u89c2\u770b 9.81\u4e07 \u00b7 \u6210\u4ea4 1 \u4eba \u00b7 \u53d1\u5e03 2026/11/09",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 35 人",
+      "hook": "观看 9.81万 · 成交 1 人 · 发布 2026/11/09",
       "orders": 1,
       "exposure": "35",
-      "views": "9.81\u4e07"
+      "views": "9.81万"
     },
     {
       "id": 48014,
       "rank": 14,
-      "title": "\u4e2d\u53e4\u98ce\u8f6f\u88c5\u5bb6\u5c45\u63a8\u8350 \u7c89\u4e1d\u5fc3\u5fc3\u5ff5\u5ff5\u7684\u4e2d\u53e4\u98ce\u5e97\u94fa\u63a8\u8350\u6765\u4e86\uff01 #\u8f6f\u88c5\u642d\u914d#\u4e2d\u53e4\u98ce\u88c5\u4fee #\u88c5\u4fee\u907f\u5751 #\u5976\u6cb9\u4e2d\u53e4\u98ce #\u88c5\u4fee",
-      "creator": "\u5343\u65a4\u4e8c\u5c0f\u59d0",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "中古风软装家居推荐 粉丝心心念念的中古风店铺推荐来了！ #软装搭配#中古风装修 #装修避坑 #奶油中古风 #装修",
+      "creator": "千斤二小姐",
+      "type": "短视频",
       "published": "2026/11/11",
       "url": "https://www.douyin.com/video/7706815885469551906",
       "videoId": "7706815885469551906",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 34 \u4eba",
-      "hook": "\u89c2\u770b 2.77\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/11",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 34 人",
+      "hook": "观看 2.77万 · 成交 0 人 · 发布 2026/11/11",
       "orders": 0,
       "exposure": "34",
-      "views": "2.77\u4e07"
+      "views": "2.77万"
     },
     {
       "id": 48015,
       "rank": 15,
-      "title": "\u751f\u6d3b\u6ca1\u6709\u8bf4\u660e\u4e66 \u8bf7\u8d70\u4f60\u559c\u6b22\u7684\u8def#\u5b9d\u9a6c\u4e09\u7cfb",
+      "title": "生活没有说明书 请走你喜欢的路#宝马三系",
       "creator": "yuu",
-      "type": "\u77ed\u89c6\u9891",
+      "type": "短视频",
       "published": "2026/11/15",
       "url": "https://www.douyin.com/video/7708397867073434212",
       "videoId": "7708397867073434212",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 31 \u4eba",
-      "hook": "\u89c2\u770b 3.08\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/15",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 31 人",
+      "hook": "观看 3.08万 · 成交 0 人 · 发布 2026/11/15",
       "orders": 0,
       "exposure": "31",
-      "views": "3.08\u4e07"
+      "views": "3.08万"
     },
     {
       "id": 48016,
       "rank": 16,
-      "title": "\u5317\u4eac\u9f50\u805a\u5954\u8d74\u5185\u8499\u53e4 \u5934\u5b50\u59d0\u8111\u888b\u5148\u4e00\u6b65\u8d1f\u4f24\uff01 #\u8001\u767d\u4e0d\u559d\u9152 #benny\u54e5 #\u6f6e\u7238\u5c0f\u9f99\u54e5 #\u7535\u5b50\u69a8\u83dc #\u5185\u8499\u53e4",
-      "creator": "\u7834\u4ea7\u5144\u5f1f\uff08Benny&FY\uff09",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "北京齐聚奔赴内蒙古 头子姐脑袋先一步负伤！ #老白不喝酒 #benny哥 #潮爸小龙哥 #电子榨菜 #内蒙古",
+      "creator": "破产兄弟（Benny&FY）",
+      "type": "短视频",
       "published": "2026/11/22",
       "url": "https://www.douyin.com/video/7710934040840310058",
       "videoId": "7710934040840310058",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 26 \u4eba",
-      "hook": "\u89c2\u770b 318.71\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/22",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 26 人",
+      "hook": "观看 318.71万 · 成交 0 人 · 发布 2026/11/22",
       "orders": 0,
       "exposure": "26",
-      "views": "318.71\u4e07"
+      "views": "318.71万"
     },
     {
       "id": 48017,
       "rank": 17,
-      "title": "\u4e3b\u6253\u4e00\u4e2a\u5565\u90fd\u80fd\u51b2\uff5e",
+      "title": "主打一个啥都能冲～",
       "creator": "poppy",
-      "type": "\u77ed\u89c6\u9891",
+      "type": "短视频",
       "published": "2026/11/26",
       "url": "https://www.douyin.com/video/7712336654744809718",
       "videoId": "7712336654744809718",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 24 \u4eba",
-      "hook": "\u89c2\u770b 86.93\u4e07 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/26",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 24 人",
+      "hook": "观看 86.93万 · 成交 0 人 · 发布 2026/11/26",
       "orders": 0,
       "exposure": "24",
-      "views": "86.93\u4e07"
+      "views": "86.93万"
     },
     {
       "id": 48018,
       "rank": 18,
-      "title": "\u4e16\u4e0a\u4e0d\u7f3a\u604b\u4eba \u7f3a\u7684\u662f\u77e5\u9053\u660e\u5929\u4e0b\u96e8\u8fd8\u63d0\u9192\u4f60\u5e26\u4f1e#\u7b2c\u4e00\u89c6\u89d2 #\u6c89\u6d78\u5f0f\u9a7e\u9a76#\u7279\u65af\u62c9model3",
-      "creator": "\u5c0f\u5173z",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "世上不缺恋人 缺的是知道明天下雨还提醒你带伞#第一视角 #沉浸式驾驶#特斯拉model3",
+      "creator": "小关z",
+      "type": "短视频",
       "published": "2026/11/04",
       "url": "https://www.douyin.com/video/7704286303512167935",
       "videoId": "7704286303512167935",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 17 \u4eba",
-      "hook": "\u89c2\u770b 6.04\u4e07 \u00b7 \u6210\u4ea4 1 \u4eba \u00b7 \u53d1\u5e03 2026/11/04",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 17 人",
+      "hook": "观看 6.04万 · 成交 1 人 · 发布 2026/11/04",
       "orders": 1,
       "exposure": "17",
-      "views": "6.04\u4e07"
+      "views": "6.04万"
     },
     {
       "id": 48019,
       "rank": 19,
-      "title": "\u516c\u8ba4\u597d\u7528\u7684\u70ed\u95e8\u8f66\u8f7d\u9999\u85b0TOP.1#\u8f66\u8f7d\u9999\u85b0 #\u6d45\u5c81\u8f66\u8f7d\u9999\u85b0 #\u65b0\u8f66\u793c\u7269 #\u65b0\u8f66\u53bb\u5f02\u5473 #\u9999\u85b0\u6d4b\u8bc4",
+      "title": "公认好用的热门车载香薰TOP.1#车载香薰 #浅岁车载香薰 #新车礼物 #新车去异味 #香薰测评",
       "creator": "1111",
-      "type": "\u77ed\u89c6\u9891",
+      "type": "短视频",
       "published": "2026/10/13",
       "url": "https://www.douyin.com/video/7696075540729555560",
       "videoId": "7696075540729555560",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 16 \u4eba",
-      "hook": "\u89c2\u770b 7,827 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/10/13",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 16 人",
+      "hook": "观看 7,827 · 成交 0 人 · 发布 2026/10/13",
       "orders": 0,
       "exposure": "16",
       "views": "7,827"
@@ -2161,17 +2162,17 @@
     {
       "id": 48020,
       "rank": 20,
-      "title": "\u9510\u8bc4\u5b9d\u9a6c\u624b\u673a\u652f\u67b6\uff0c\u53f2\u4e0a\u6700\u5168\u652f\u67b6\u6d4b\u8bc4\u5408\u96c6\uff0c\u89c6\u9891\u6709\u70b9\u957f\uff0c\u6b3e\u5f0f\u6709\u70b9\u591a\uff0c\u53ef\u76f4\u63a5\u6ed1\u52a8\u7ae0\u8282\u770b\u4ecb\u7ecd\uff01#\u5b9d\u9a6c #\u5b9d\u9a6c\u624b\u673a\u652f\u67b6 #\u624b\u673a\u652f\u67b6 #\u78c1\u5438\u652f\u67b6 #\u7535\u52a8\u624b\u673a\u652f\u67b6",
-      "creator": "\u9648\u5927\u4e8b\u7684\u65b0X3",
-      "type": "\u77ed\u89c6\u9891",
+      "title": "锐评宝马手机支架，史上最全支架测评合集，视频有点长，款式有点多，可直接滑动章节看介绍！#宝马 #宝马手机支架 #手机支架 #磁吸支架 #电动手机支架",
+      "creator": "陈大事的新X3",
+      "type": "短视频",
       "published": "2026/11/02",
       "url": "https://www.douyin.com/video/7703532259173289963",
       "videoId": "7703532259173289963",
-      "sourceType": "\u975e\u81ea\u8425\u89c6\u9891",
-      "metricPeriod": "2026/11/22\u20142026/11/28\uff08\u7f57\u76d8\u8fd17\u5929\uff09",
-      "product": "\u5e97\u94fa\u770b\u540e\u641c\u5f15\u6d41",
-      "metric": "\u5f15\u6d41\u5546\u54c1\u66dd\u5149 16 \u4eba",
-      "hook": "\u89c2\u770b 3,782 \u00b7 \u6210\u4ea4 0 \u4eba \u00b7 \u53d1\u5e03 2026/11/02",
+      "sourceType": "非自营视频",
+      "metricPeriod": "2026/11/22—2026/11/28（罗盘近7天）",
+      "product": "店铺看后搜引流",
+      "metric": "引流商品曝光 16 人",
+      "hook": "观看 3,782 · 成交 0 人 · 发布 2026/11/02",
       "orders": 0,
       "exposure": "16",
       "views": "3,782"
@@ -2180,73 +2181,73 @@
   "competitors": [
     {
       "id": "shop-official",
-      "store": "\u56fe\u62c9\u65af\u5b98\u65b9\u65d7\u8230\u5e97",
-      "type": "\u5185\u90e8\u5bf9\u6807",
-      "priority": "P1 \u53c2\u8003",
-      "note": "\u7edf\u8ba111.23\u201411.29 \u00b7 \u5e97\u94fa\u699c\u5355\u77ed\u89c6\u9891\u652f\u4ed8\u91d1\u989d\u964d\u5e8f\uff08\u652f\u4ed8\u533a\u95f4\u4e0d\u662f\u6295\u6d41\u6d88\u8017\uff09\u3002<br><br><strong>\u662f\u8303\u59d0</strong> \u00b7 \u88ab\u660e\u661f\u79cd\u8349\u7684\u5927\u724c\u624b\u673a\u58f3\uff01\u78c1\u5438\u8fd8\u81ea\u5e26\u652f\u67b6\u771f\u7684\u592a\u5b9e\u7528\u4e86#\u56fe\u62c9\u65af #\u56fe\u62c9\u65af\u624b\u673a\u58f3 #\u78c1\u5438\u652f\u67b6\u624b\u673a\u58f3<br>09/13 22:30 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 0 - 250 2.5\u4e07 - 5\u4e07 \u00a50 - \u00a5250<br><br><strong>77\u7231\u5403</strong> \u00b7 \u5b8c\u7f8e\u9002\u914diPhone duo\u7684\u624b\u673a\u58f3\uff01\u7b80\u7ea6\u5927\u6c14 \u624b\u611f\u8d85\u597d\u8fd8\u5e26\u65cb\u8f6c\u652f\u67b6 \u592a\u5b9e\u7528\u4e86\uff01#iPhoneduo #\u6298\u53e0\u5c4f\u624b\u673a\u58f3 #\u56fe\u62c9\u65af\u652f\u70b9\u58f3 #\u88ab\u72e0\u72e0\u79cd\u8349\u4e86 #\u78c1\u5438\u624b\u673a\u58f3<br>11/25 23:49 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 0 - 250 5\u4e07 - 7.5\u4e07 \u00a5250 - \u00a5500<br><br><strong>77\u7231\u5403</strong> \u00b7 \u4e00\u4e07\u591a\u7684\u624b\u673a\u5fc5\u987b\u7ed9\u4ed6\u914d\u4e0a\u4e00\u4e2a\u560e\u560e\u597d\u4f7f\u624b\u673a\u58f3\uff01#\u56fe\u62c9\u65af\u652f\u70b9\u58f3 #Iphone18 #\u78c1\u5438\u624b\u673a\u58f3 #iPhone\u624b\u673a\u58f3 #\u56fe\u62c9\u65af<br>10/15 18:12 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 0 - 250 2.5\u4e07 - 5\u4e07 \u00a50 - \u00a5250"
+      "store": "图拉斯官方旗舰店",
+      "type": "内部对标",
+      "priority": "P1 参考",
+      "note": "统计11.23—11.29 · 店铺榜单短视频支付金额降序（支付区间不是投流消耗）。<br><br><strong>是范姐</strong> · 被明星种草的大牌手机壳！磁吸还自带支架真的太实用了#图拉斯 #图拉斯手机壳 #磁吸支架手机壳<br>09/13 22:30 · ¥2万 - ¥10万 0 - 250 2.5万 - 5万 ¥0 - ¥250<br><br><strong>77爱吃</strong> · 完美适配iPhone duo的手机壳！简约大气 手感超好还带旋转支架 太实用了！#iPhoneduo #折叠屏手机壳 #图拉斯支点壳 #被狠狠种草了 #磁吸手机壳<br>11/25 23:49 · ¥2万 - ¥10万 0 - 250 5万 - 7.5万 ¥250 - ¥500<br><br><strong>77爱吃</strong> · 一万多的手机必须给他配上一个嘎嘎好使手机壳！#图拉斯支点壳 #Iphone18 #磁吸手机壳 #iPhone手机壳 #图拉斯<br>10/15 18:12 · ¥2万 - ¥10万 0 - 250 2.5万 - 5万 ¥0 - ¥250"
     },
     {
       "id": "shop-digital",
-      "store": "\u56fe\u62c9\u65af\u6570\u7801\u65d7\u8230\u5e97",
-      "type": "\u5185\u90e8\u5bf9\u6807",
-      "priority": "P1 \u53c2\u8003",
-      "note": "\u7edf\u8ba111.23\u201411.29 \u00b7 \u5e97\u94fa\u699c\u5355\u77ed\u89c6\u9891\u652f\u4ed8\u91d1\u989d\u964d\u5e8f\uff08\u652f\u4ed8\u533a\u95f4\u4e0d\u662f\u6295\u6d41\u6d88\u8017\uff09\u3002<br><br><strong>\u571f\u8c46\u5de8\u5de8</strong> \u00b7 18\u7684\u7b2c\u4e00\u4e2a\u58f3\u4e00\u5b9a\u662f\u8fd9\u4e2a\u8d85\u6709\u8d28\u611f\u7684\u56fe\u62c9\u65af\u96ea\u96fe\u58f3\uff01 #\u56fe\u62c9\u65af #\u56fe\u62c9\u65af\u96ea\u96fe\u58f3 #\u5728\u6296\u97f3\u5165\u624b\u7684\u597d\u4e1c\u897f<br>09/10 09:38 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 1,000 - 5,000 10\u4e07 - 25\u4e07 \u00a50 - \u00a5250<br><br><strong>\u5410\u53f8\u8036\u8036\ud83c\udf5e.</strong> \u00b7 \u900f\u660e\u58f3\u7684\u9ad8\u7ea7\u611f\u662f\u5176\u4ed6\u58f3\u5b50\u7ed9\u4e0d\u4e86\u7684#\u56fe\u62c9\u65af\u624b\u673a\u58f3 #\u88f8\u611f\u624b\u673a\u58f3 #\u624b\u673a\u58f3#\u82f9\u679c\u624b\u673a\u58f3#\u6027\u4ef7\u6bd4\u4e4b\u9009<br>11/05 19:34 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 250 - 1,000 50\u4e07 - 75\u4e07 \u00a50 - \u00a5250<br><br><strong>77\u7231\u5403</strong> \u00b7 \u78e8\u7802\u7684\u8d28\u611f\u4e0d\u6cbe\u6307\u7eb9 \u771f\u6b63\u8fd8\u539f\u88f8\u673a\u7684\u9ad8\u7ea7\u611f\uff01\u8d81\u56fe\u62c9\u65af\u6709\u6d3b\u52a8\u8d76\u7d27\u53bb\u8585\uff01#iphone\u58f3\u5206\u4eab #\u82f9\u679c\u624b\u673a\u58f3\u63a8\u8350 #\u56fe\u62c9\u65af\u96ea\u96fe\u58f3 #iPhone18 #\u78c1\u5438\u624b\u673a\u58f3<br>10/30 01:29 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 250 - 1,000 10\u4e07 - 25\u4e07 \u00a50 - \u00a5250"
+      "store": "图拉斯数码旗舰店",
+      "type": "内部对标",
+      "priority": "P1 参考",
+      "note": "统计11.23—11.29 · 店铺榜单短视频支付金额降序（支付区间不是投流消耗）。<br><br><strong>土豆巨巨</strong> · 18的第一个壳一定是这个超有质感的图拉斯雪雾壳！ #图拉斯 #图拉斯雪雾壳 #在抖音入手的好东西<br>09/10 09:38 · ¥2万 - ¥10万 1,000 - 5,000 10万 - 25万 ¥0 - ¥250<br><br><strong>吐司耶耶🍞.</strong> · 透明壳的高级感是其他壳子给不了的#图拉斯手机壳 #裸感手机壳 #手机壳#苹果手机壳#性价比之选<br>11/05 19:34 · ¥2万 - ¥10万 250 - 1,000 50万 - 75万 ¥0 - ¥250<br><br><strong>77爱吃</strong> · 磨砂的质感不沾指纹 真正还原裸机的高级感！趁图拉斯有活动赶紧去薅！#iphone壳分享 #苹果手机壳推荐 #图拉斯雪雾壳 #iPhone18 #磁吸手机壳<br>10/30 01:29 · ¥2万 - ¥10万 250 - 1,000 10万 - 25万 ¥0 - ¥250"
     },
     {
       "id": "shop-charge",
-      "store": "\u56fe\u62c9\u65af\u5feb\u5145\u5b98\u65b9\u65d7\u8230\u5e97",
-      "type": "\u5185\u90e8\u5bf9\u6807",
-      "priority": "P1 \u53c2\u8003",
-      "note": "\u7edf\u8ba111.23\u201411.29 \u00b7 \u5e97\u94fa\u699c\u5355\u77ed\u89c6\u9891\u652f\u4ed8\u91d1\u989d\u964d\u5e8f\uff08\u652f\u4ed8\u533a\u95f4\u4e0d\u662f\u6295\u6d41\u6d88\u8017\uff09\u3002<br><br><strong>\u6821\u957f\u7f8e\u541b\u541b</strong> \u00b7 \u4e70\u4e86\u82f9\u679c18\u4ee5\u540e\u5145\u7535\u5668\u662f\u5fc5\u987b\u8981\u6362\u7684\uff0c\u8fd9\u662f\u5e38\u8bc6\u54c8 #\u56fe\u62c9\u65af#\u56fe\u62c9\u65af\u5c0f\u51b0\u5757X#iPhone18\u5145\u7535\u5668 #\u9002\u5408\u82f9\u679c\u7684\u5feb\u5145 #iphone\u5145\u7535\u5668\u63a8\u8350<br>10/20 16:39 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 0 - 250 7.5\u4e07 - 10\u4e07 \u00a50 - \u00a5250<br><br><strong>\u5355\u826f\u4e0d\u662f\u5584\u826f</strong> \u00b7 #\u624b\u673a\u5145\u7535\u5668 \u8fd8\u5f97\u662f#\u56fe\u62c9\u65af \u5b89\u5168\u8010\u7528\uff01#\u5145\u7535\u5668 #\u82f9\u679c18 #\u82f9\u679c\u5145\u7535\u5668<br>10/23 18:23 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 250 - 1,000 10\u4e07 - 25\u4e07 \u00a50 - \u00a5250<br><br><strong>\u571f\u8c46\u5de8\u5de8</strong> \u00b7 iPhone18\u4e00\u5b9a\u8981\u6362\u6210\u4f4e\u6e29\u5feb\u5145\u768460w\u5145\u7535\u5668\uff01\u56fe\u62c9\u65af\u4ed6\u4eec\u5bb6\u65b0\u673a\u671f\u95f4\u8fd8\u5728\u641e\u6d3b\u52a8\u771f\u7684\u53ef\u4ee5\u5b89\u6392\u4e0a\uff01 #\u56fe\u62c9\u65af\u5c0f\u51b0\u5757x #\u56fe\u62c9\u65af\u5145\u7535\u5668 #iPhone18 #\u5728\u6296\u97f3\u5165\u624b\u7684\u597d\u4e1c\u897f #\u82f9\u679c\u5145\u7535\u5668<br>09/17 18:05 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 0 - 250 1\u4e07 - 2.5\u4e07 \u00a50 - \u00a5250<br><br><strong>\u4e0d\u52a0\u51b0</strong> \u00b7 \u82f9\u679c18\u4e00\u5b9a\u8981\u9009\u5bf9\u5145\u7535\u5668\uff0c\u4f4e\u6e29\u5feb\u5145\u4e00\u6b65\u62a4\u673a\u5230\u4f4d#\u56fe\u62c9\u65af#\u56fe\u62c9\u65af\u5c0f\u51b0\u5757X#iPhone18\u5145\u7535\u5668#iPhone18#\u4f4e\u6e29\u5feb\u5145<br>09/29 09:20 \u00b7 \u00a52\u4e07 - \u00a510\u4e07 0 - 250 5\u4e07 - 7.5\u4e07 \u00a50 - \u00a5250<br><br><strong>Mia\u963f\u59e8\u3010\u5954\u56db\u4fe9\u5a03\u5988\u3011</strong> \u00b7 \u4e70\u4e86\u82f9\u679c18\u624d\u53d1\u73b0\u88ab\u5751\u4e86 #\u56fe\u62c9\u65af\u5c0f\u51b0\u5757 #iPhone18\u5145\u7535\u5668 #\u53cc\u5341\u4e00 #\u667a\u80fd\u597d\u7269\u53cc\u5341\u4e00\u6361\u6f0f\u6307\u5357 #\u6296\u97f3\u5546\u57ce\u53cc11\u597d\u7269\u8282<br>11/09 17:41 \u00b7 \u00a55,000 - \u00a52\u4e07 0 - 250 2.5\u4e07 - 5\u4e07 \u00a50 - \u00a5250"
+      "store": "图拉斯快充官方旗舰店",
+      "type": "内部对标",
+      "priority": "P1 参考",
+      "note": "统计11.23—11.29 · 店铺榜单短视频支付金额降序（支付区间不是投流消耗）。<br><br><strong>校长美君君</strong> · 买了苹果18以后充电器是必须要换的，这是常识哈 #图拉斯#图拉斯小冰块X#iPhone18充电器 #适合苹果的快充 #iphone充电器推荐<br>10/20 16:39 · ¥2万 - ¥10万 0 - 250 7.5万 - 10万 ¥0 - ¥250<br><br><strong>单良不是善良</strong> · #手机充电器 还得是#图拉斯 安全耐用！#充电器 #苹果18 #苹果充电器<br>10/23 18:23 · ¥2万 - ¥10万 250 - 1,000 10万 - 25万 ¥0 - ¥250<br><br><strong>土豆巨巨</strong> · iPhone18一定要换成低温快充的60w充电器！图拉斯他们家新机期间还在搞活动真的可以安排上！ #图拉斯小冰块x #图拉斯充电器 #iPhone18 #在抖音入手的好东西 #苹果充电器<br>09/17 18:05 · ¥2万 - ¥10万 0 - 250 1万 - 2.5万 ¥0 - ¥250<br><br><strong>不加冰</strong> · 苹果18一定要选对充电器，低温快充一步护机到位#图拉斯#图拉斯小冰块X#iPhone18充电器#iPhone18#低温快充<br>09/29 09:20 · ¥2万 - ¥10万 0 - 250 5万 - 7.5万 ¥0 - ¥250<br><br><strong>Mia阿姨【奔四俩娃妈】</strong> · 买了苹果18才发现被坑了 #图拉斯小冰块 #iPhone18充电器 #双十一 #智能好物双十一捡漏指南 #抖音商城双11好物节<br>11/09 17:41 · ¥5,000 - ¥2万 0 - 250 2.5万 - 5万 ¥0 - ¥250"
     },
     {
       "id": "shop-anker",
-      "store": "ANKER\u5b89\u514b\u5b98\u65b9\u65d7\u8230\u5e97",
-      "type": "\u8de8\u54c1\u724c",
-      "priority": "P1 \u53c2\u8003",
-      "note": "\u7edf\u8ba111.23\u201411.29 \u00b7 \u5e97\u94fa\u699c\u5355\u77ed\u89c6\u9891\u652f\u4ed8\u91d1\u989d\u964d\u5e8f\uff08\u652f\u4ed8\u533a\u95f4\u4e0d\u662f\u6295\u6d41\u6d88\u8017\uff09\u3002<br><br><strong>\u53f6\u8001\u677f\uff08\u597d\u7269\u5206\u4eab\u7248\uff09</strong> \u00b7 #\u5145\u7535\u5934\u4e5f\u5377\u51fa\u4e86\u65b0\u9ad8\u5ea6\uff1f\uff01\u8fd9\u4e2a\u5c0f\u5c4f\u5e55\u4e5f\u592a\u6709\u610f\u601d\u4e86#\u5b89\u514b\u5c4f\u663e\u5145#\u5b89\u514b\u5b89\u5fc3\u5145smart#iPhone<br>01/09 12:00 \u00b7 \u6307\u6807\u53d7\u9650\uff0c\u540e\u53f0\u672a\u62ab\u9732<br><br><strong>\u5364\u86cb\u6d4b\u8bc4</strong> \u00b7 \u82f9\u679c18\u7684\u5145\u7535\u5668\u9009\u54ea\u6b3e\u9760\u8c31\uff1f #\u5145\u7535\u5668 #\u82f9\u679c\u5145\u7535\u5668 #\u82f9\u679c18\u5145\u7535\u5668 #\u82f9\u679c\u5feb\u5145 #\u82f9\u679c\u5145\u7535\u5934<br>10/16 04:39 \u00b7 \u6307\u6807\u53d7\u9650\uff0c\u540e\u53f0\u672a\u62ab\u9732"
+      "store": "ANKER安克官方旗舰店",
+      "type": "跨品牌",
+      "priority": "P1 参考",
+      "note": "统计11.23—11.29 · 店铺榜单短视频支付金额降序（支付区间不是投流消耗）。<br><br><strong>叶老板（好物分享版）</strong> · #充电头也卷出了新高度？！这个小屏幕也太有意思了#安克屏显充#安克安心充smart#iPhone<br>01/09 12:00 · 指标受限，后台未披露<br><br><strong>卤蛋测评</strong> · 苹果18的充电器选哪款靠谱？ #充电器 #苹果充电器 #苹果18充电器 #苹果快充 #苹果充电头<br>10/16 04:39 · 指标受限，后台未披露"
     },
     {
       "id": "atour-videos",
-      "store": "\u4e9a\u6735\u661f\u7403\u5b98\u65b9\u65d7\u8230\u5e97",
-      "type": "\u8de8\u54c1\u724c",
-      "priority": "P1 \u53c2\u8003",
-      "note": "\u7edf\u8ba111.23\u201411.29 \u00b7 \u5e97\u94fa\u699c\u5355\u77ed\u89c6\u9891\u652f\u4ed8\u91d1\u989d\u964d\u5e8f\uff08\u652f\u4ed8\u533a\u95f4\u4e0d\u662f\u6295\u6d41\u6d88\u8017\uff09\u3002<br><br><strong>\u591a\u4f59\u548c\u6bdb\u6bdb\u59d0\uff08\u5bb6\u5c45\u7248\uff09</strong> \u00b7 \u7b49\u4e86\u5f88\u4e45\u7684\u4e9a\u6735\u6795\u5934\u7ec8\u4e8e\u8865\u8d27\u5566\uff0c\u591a\u4f59\u5f3a\u70c8\u63a8\u8350\uff0c\u771f\u7684\u8981\u8bd5\u4e00\u8bd5<br>05/10 20:10 \u00b7 \u6307\u6807\u53d7\u9650\uff0c\u540e\u53f0\u672a\u62ab\u9732<br><br><strong>\u591a\u4f59\u548c\u6bdb\u6bdb\u59d0\uff08\u5bb6\u5c45\u7248\uff09</strong> \u00b7 \u6bdb\u6bdb\u76f4\u64ad\u95f4\u7684\u65ad\u8d27\u738b\u4e9a\u6735\u6795\u5934\u7ec8\u4e8e\u8865\u8d27\u4e86 \u597d\u6c14\u8272\u548c\u597d\u7761\u7720\u53ef\u4ee5\u540c\u65f6\u62e5\u6709\uff0c\u5e73\u8eba\u4e0d\u538b\u5934\uff0c\u4fa7\u7761\u4e0d\u538b\u80a9\uff0c\u4e9a\u6735\u6795\u5934\u771f\u7684\u5f88\u8212\u670d\uff0c\u4f60\u4eec\u4e00\u5b9a\u8981\u8bd5\u8bd5<br>05/10 16:53 \u00b7 \u6307\u6807\u53d7\u9650\uff0c\u540e\u53f0\u672a\u62ab\u9732"
+      "store": "亚朵星球官方旗舰店",
+      "type": "跨品牌",
+      "priority": "P1 参考",
+      "note": "统计11.23—11.29 · 店铺榜单短视频支付金额降序（支付区间不是投流消耗）。<br><br><strong>多余和毛毛姐（家居版）</strong> · 等了很久的亚朵枕头终于补货啦，多余强烈推荐，真的要试一试<br>05/10 20:10 · 指标受限，后台未披露<br><br><strong>多余和毛毛姐（家居版）</strong> · 毛毛直播间的断货王亚朵枕头终于补货了 好气色和好睡眠可以同时拥有，平躺不压头，侧睡不压肩，亚朵枕头真的很舒服，你们一定要试试<br>05/10 16:53 · 指标受限，后台未披露"
     }
   ],
   "blockers": [
     {
       "id": 1,
-      "title": "\u672c\u8f6e\u7d20\u6750\u8303\u56f4\uff1a\u4e24\u6237\u5168\u57df/\u4e58\u65b9\u4e2d\u8ba1\u5212\u6d88\u8017>1000\u5143\u7684\u8ba1\u5212\u3002\u4e3b\u6237\u5168\u57df11\u6761\u3001\u4e58\u65b94\u6761\uff1b\u5a92\u4ecb\u6237\u5168\u57df4\u6761\u3001\u4e58\u65b91\u6761\u3002\u4f4e\u4e8e1000\u5143\u7684\u8ba1\u5212\u4e0d\u5728\u672c\u8f6e\u8303\u56f4\u3002\u90e8\u5206\u8ba1\u5212\u672b\u9875\u4f4e\u6d88\u8017\u7d20\u6750\u4ecd\u9700\u8865\u9f50\uff1b\u589e\u957f\u57fa\u51c6\u4e3a\u524d\u671f\u5df2\u6838\u6e20\u9053\uff0c\u5c1a\u975e\u524d\u671f\u5168\u8d26\u6237\u5168\u91cf\u53e3\u5f84\u3002",
-      "tag": "\u7edf\u8ba1\u8303\u56f4",
+      "title": "本轮素材范围：两户全域/乘方中计划消耗>1000元的计划。主户全域11条、乘方4条；媒介户全域4条、乘方1条。低于1000元的计划不在本轮范围。部分计划末页低消耗素材仍需补齐；增长基准为前期已核渠道，尚非前期全账户全量口径。",
+      "tag": "统计范围",
       "status": "todo"
     }
   ],
-  "sampleShipmentPeriod": "2026/11/23\u20142026/11/29",
+  "sampleShipmentPeriod": "2026/11/23—2026/11/29",
   "sampleShipments": [
     {
-      "media": "\u6b6a\u6b6a",
+      "media": "歪歪",
       "count": 2
     },
     {
-      "media": "\u79cb\u79cb",
+      "media": "秋秋",
       "count": 3
     },
     {
-      "media": "\u666f\u7476",
+      "media": "景瑶",
       "count": 4
     },
     {
-      "media": "\u6b23\u857e",
+      "media": "欣蕾",
       "count": 10
     }
   ]
 };
-  INITIAL_STORE.activeWeek = "2026-W48（11.23—11.29）";
-  // 仅保留用户指定的 2026-W48，并将其作为参考周；后续仍可新建周报。
-  INITIAL_STORE.weeks = {
-    "2026-W48（11.23—11.29）": INITIAL_STORE.weeks["2026-W48（11.23—11.29）"]
-  };
+  const referenceWeek = "2026-W48（11.23—11.29）";
+  const latestWeek = "2026-W49（11.30—12.06）";
+  const latestSnapshot = {"dataRevision":2,"weekLabel":"2026-W49（11.30—12.06）","period":"2026/11/30—2026/12/06","accountName":"媒介达人","accountId":"1882884000959623","accountSummary":{"globalSpend":45413.04,"globalOrders":383,"globalGMV":127144.2,"globalPayROI":2.8,"globalNetROI":2.37,"cfSpend":14198.2,"cfOrders":300,"cfGMV":49386.9,"cfROI":3.02,"spend":59611.24,"orders":683,"gmv":176531.1,"weightedROI":2.9613727209834924,"balance":69121.52,"balanceAt":"2026-12-07 09:44","planCoverage":"全域17个 + 乘方3个计划消耗≥¥1,000"},"materials":[{"id":49001,"videoId":"7683527682496364607","creator":"大白同学的小特","title":"沉浸式开箱 图拉斯观景香薰#特斯拉车载香薰 #图拉斯观景香薰 #沉浸式开箱 #车载香薰","media":"歪歪","product":"车载香薰","spend":2299.64,"orders":17,"roi":4.98,"url":"https://www.douyin.com/video/7683527568099642659","linkVerified":true,"orderBasis":"全域整体成交订单","plan":"11.27-歪歪-大白同学的小特（全域）","tags":[],"note":"W49媒介达人·全域素材明细，素材ID 7683527682496364607。上周同户同渠道消耗¥3,092.51，本周¥2,299.64，下降25.6%，不列为起量。原视频链接已核对作者与文案。"},{"id":49002,"videoId":"7679490493868703744","creator":"小赵的焕新3","title":"图拉斯新出的屏幕边框手机支架，不卡出风口，不用粘胶，角度可以任意调节，真的好看又实用#图拉斯#图拉斯手机车载支架 #特斯拉#新车必备","media":"歪歪","product":"车载支架","spend":2134.44,"orders":37,"roi":3.14,"url":"https://www.douyin.com/video/7680279497300227427","linkVerified":true,"orderBasis":"乘方1小时净成交订单","plan":"11.27-歪歪-小赵的焕新3-护屏（乘方）","tags":[],"note":"W49媒介达人·乘方视频素材明细，素材ID 7679490493868703744。上周同户同渠道消耗¥354.99（1小时净成交订单11单），本周¥2,134.44（37单），上涨501.3%。原视频链接已核对作者与文案。"},{"id":49003,"videoId":"7690605259706400818","creator":"开奥迪的小管","title":"图拉斯车载香薰一款不管是自用还是送人都非常有面的香薰，多种模式手机App可调节、性价比拉满#图拉斯车载香薰 #车载香薰 #汽车用品","media":"景瑶","product":"车载香薰","spend":1482.42,"orders":7,"roi":2.96,"url":"","linkVerified":false,"orderBasis":"全域整体成交订单","plan":"11.26-3.5-开奥迪的小管-景瑶（全域）","tags":[],"note":"W49媒介达人·全域视频素材明细，素材ID 7690605259706400818。上周同户同渠道消耗¥243.11、成交4单，本周¥1,482.42、成交7单，消耗上涨509.8%，订单上涨75.0%。原视频链接尚未核实；千川素材ID不是抖音视频直链。"},{"id":49004,"videoId":"7691255184311746623","creator":"四十达不刘","title":"新入手的图拉斯车载香薰太夯了，放在仪表台夜晚实在美丽，高级的同时味道还好闻，真是贵有贵的道理#图拉斯车载香薰 #奥迪 #香薰","media":"歪歪","product":"车载香薰","spend":1232.16,"orders":4,"roi":2.02,"url":"","linkVerified":false,"orderBasis":"全域整体成交订单","plan":"11.27-歪歪-四十达不刘（全域）","tags":[],"note":"W49媒介达人·全域视频素材明细，素材ID 7691255184311746623。该视频在已保存的W48媒介达人素材明细中未找到可比记录。原视频链接尚未核实；千川素材ID不是抖音视频直链。"},{"id":49005,"videoId":"7692462025061761058","creator":"四十达不刘","title":"夯到老丈人都怕的车载观景香薰也只有图拉斯了，放到车里无论白天黑夜真是高级感十足#图拉斯车载香薰 #图拉斯 #奥迪","media":"歪歪","product":"车载香薰","spend":1116.33,"orders":6,"roi":3.85,"url":"","linkVerified":false,"orderBasis":"全域整体成交订单","plan":"11.27-歪歪-四十达不刘（全域）","tags":[],"note":"W49媒介达人·全域视频素材明细，素材ID 7692462025061761058。该视频在已保存的W48媒介达人素材明细中未找到可比记录。原视频链接尚未核实；千川素材ID不是抖音视频直链。"},{"id":49006,"videoId":"7704871518401478691","creator":"陈豫V","title":"图拉斯车载香薰一款不管是自用还是送人都非常有面的香薰，多种模式手机App可调节、性价比拉满#汽车香薰 #图拉斯景观香薰 #氛围灯 #香薰摆件","media":"秋秋","product":"车载香薰","spend":1334.8,"orders":0,"roi":0.0,"url":"","linkVerified":false,"orderBasis":"全域整体成交订单","plan":"11.27-陈豫V-秋秋（全域）","tags":[],"note":"W49媒介达人·全域视频素材明细，素材ID 7704871518401478691。该视频在已保存的W48媒介达人素材明细中未找到可比记录。原视频链接尚未核实；千川素材ID不是抖音视频直链。"},{"id":49007,"videoId":"7715466993600217130","creator":"小主不是坏蛋，是笨蛋","title":"这个香薰好高档哦，情绪价值拉满了 #车内好物分享 #香薰 #车载香薰 #图拉斯车载香薰","media":"秋秋","product":"车载香薰","spend":1125.83,"orders":5,"roi":2.75,"url":"","linkVerified":false,"orderBasis":"全域整体成交订单","plan":"12.4-小主不是坏蛋，是笨蛋-秋秋（全域）","tags":[],"note":"W49媒介达人·全域视频素材明细，素材ID 7715466993600217130。该视频在已保存的W48媒介达人素材明细中未找到可比记录。原视频链接尚未核实；千川素材ID不是抖音视频直链。"}],"revivals":[{"id":50001,"title":"图拉斯车载香薰一款不管是自用还是送人都非常有面的香薰，多种模式手机App可调节、性价比拉满#图拉斯车载香薰 #车载香薰 #汽车用品","account":"开奥迪的小管","media":"景瑶","date":"11.30—12.06","product":"车载香薰","plans":["W48 全域基线：11.26-3.5-开奥迪的小管-景瑶","W49 全域：11.26-3.5-开奥迪的小管-景瑶"],"clue":"素材ID 7690605259706400818。仅比较媒介达人账户同一条全域素材；W48全域消耗¥243.11，本周全域¥1,482.42。","growthLabel":"11.23—11.29 → 11.30—12.06（媒介达人·全域）","growth":"消耗 ¥243.11 → ¥1,482.42，上涨 509.8%；订单 4 → 7 单，上涨 75.0%。原视频直链待核验。"},{"id":50002,"title":"图拉斯新出的屏幕边框手机支架，不卡出风口，不用粘胶，角度可以任意调节，真的好看又实用#图拉斯#图拉斯手机车载支架 #特斯拉#新车必备","account":"小赵的焕新3","media":"歪歪","date":"11.30—12.06","product":"车载支架","plans":["W48 乘方基线：11.27-歪歪-小赵的焕新3-护屏","W49 乘方：11.27-歪歪-小赵的焕新3-护屏"],"clue":"素材ID 7679490493868703744。仅比较媒介达人账户同一条乘方素材；W48消耗¥354.99、1小时净成交订单11单，本周¥2,134.44、37单。","growthLabel":"11.23—11.29 → 11.30—12.06（媒介达人·乘方）","growth":"消耗 ¥354.99 → ¥2,134.44，上涨 501.3%；1小时净成交订单 11 → 37 单，上涨 236.4%。原视频链接已核验。"}],"top20":[{"id":48001,"rank":1,"title":"谁懂它的氛围感呀#听山月车载香薰","creator":"理想三巡","type":"短视频","published":"2026/11/09","url":"https://www.douyin.com/video/7706146278744951955","videoId":"7706146278744951955","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 1139 人","hook":"观看 162.17万 · 成交 3 人 · 引流支付 ¥686.10","orders":3,"exposure":"1139","views":"162.17万"},{"id":48002,"rank":2,"title":"没人买我就自己买，贵是贵了些，但它真的超有氛围感#听山月车载香薰","creator":"哈吉米","type":"短视频","published":"2026/11/05","url":"https://www.douyin.com/video/7704592431615359714","videoId":"7704592431615359714","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 295 人","hook":"观看 34.37万 · 成交 1 人 · 引流支付 ¥663.10","orders":1,"exposure":"295","views":"34.37万"},{"id":48003,"rank":3,"title":"不愧是香薰界的天花板#图拉斯车载香薰 #视觉震撼","creator":"林超","type":"短视频","published":"2026/12/04","url":"https://www.douyin.com/video/7715389560247093434","videoId":"7715389560247093434","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 231 人","hook":"观看 4.11万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"231","views":"4.11万"},{"id":48004,"rank":4,"title":"车载好物分享｜第三期 时隔1年又积攒了一些一直长期使用且自行购买的车载好物、和大家分享一下。车就是第二个家、应急配备、心情件、实用装备、都是我觉得必要存在于车里的东西。希望对大家有所启发和一丁点的帮助。#车品好物推荐 #有车必备 #汽车用品好物推荐 #车载好物分享","creator":"阿替来了","type":"短视频","published":"2026/11/12","url":"https://www.douyin.com/video/7707142489635482085","videoId":"7707142489635482085","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 161 人","hook":"观看 10.79万 · 成交 1 人 · 引流支付 ¥590.00","orders":1,"exposure":"161","views":"10.79万"},{"id":48005,"rank":5,"title":"既然没有人买，那就自己买，火山爆发🌋太帅啦#ABMG观景车载香薰 #车载香薰","creator":"板栗🌰","type":"短视频","published":"2026/11/28","url":"https://www.douyin.com/video/7713227560365018538","videoId":"7713227560365018538","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 127 人","hook":"观看 40.76万 · 成交 1 人 · 引流支付 ¥76.00","orders":1,"exposure":"127","views":"40.76万"},{"id":48006,"rank":6,"title":"哇塞，冰山爆发🌋太爱啦，既然没有人买，那就自己买#车载香薰 #ABMG观景车载香薰 #火山爆发","creator":"板栗🌰","type":"短视频","published":"2026/11/30","url":"https://www.douyin.com/video/7713967648488817306","videoId":"7713967648488817306","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 92 人","hook":"观看 25.5万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"92","views":"25.5万"},{"id":48007,"rank":7,"title":"经常开车最满意的app就是它了！跟特斯拉的车机比强太多了！#iphoneduo #iphoneduo适配","creator":"锐伟哥（新手想创业）","type":"短视频","published":"2026/11/28","url":"https://www.douyin.com/video/7713215674646059840","videoId":"7713215674646059840","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 78 人","hook":"观看 148.47万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"78","views":"148.47万"},{"id":48008,"rank":8,"title":"你们都在车里面放一些什么呀？ 能不能让我也看一看？#红旗H5 #驾驶舱第一视角 #看看各位的车 #豪华氛围拿捏了 #自带bgm的车","creator":"特鲁的H5🚗","type":"短视频","published":"2026/11/25","url":"https://www.douyin.com/video/7712007848301215834","videoId":"7712007848301215834","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 72 人","hook":"观看 2.75万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"72","views":"2.75万"},{"id":48009,"rank":9,"title":"自动香氛烧焦冒烟 三百多买的自动香氛烧焦冒烟了，联系商家只换不退。给我个新的也不敢用呀，车烧了自己赔吗？#晒晒你们车里用的什么香薰 #车载香薰","creator":"赵财猫y.","type":"短视频","published":"2026/11/04","url":"https://www.douyin.com/video/7704185032265747577","videoId":"7704185032265747577","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 67 人","hook":"观看 8.76万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"67","views":"8.76万"},{"id":48010,"rank":10,"title":"大大方方的 ！热热闹闹的！#曹芳","creator":"CL曹芳_ClutchFactor","type":"短视频","published":"2026/12/01","url":"https://www.douyin.com/video/7714272485965929161","videoId":"7714272485965929161","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 58 人","hook":"观看 293.94万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"58","views":"293.94万"},{"id":48011,"rank":11,"title":"我也想要 #特斯拉 #手办 #香薰","creator":"人间无事人","type":"短视频","published":"2026/10/20","url":"https://www.douyin.com/video/7698665719583760742","videoId":"7698665719583760742","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 58 人","hook":"观看 4,507 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"58","views":"4,507"},{"id":48012,"rank":12,"title":"我觉得图拉斯的香熏用着还挺不错。老妈最闻不得香薰会晕车，这款用了也不晕车，氛围感拉满#无牙仔摆件 #","creator":"小海狮🦁","type":"短视频","published":"2026/11/13","url":"https://www.douyin.com/video/7707673566929665384","videoId":"7707673566929665384","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 56 人","hook":"观看 1,711 · 成交 1 人 · 引流支付 ¥511.10","orders":1,"exposure":"56","views":"1,711"},{"id":48013,"rank":13,"title":"有些钱该别人赚。。。#图拉斯观景香薰 #羊年限定","creator":"美羊羊🐑","type":"短视频","published":"2026/12/05","url":"https://www.douyin.com/video/7715733630316689073","videoId":"7715733630316689073","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 48 人","hook":"观看 2,537 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"48","views":"2,537"},{"id":48014,"rank":14,"title":"从东北沈阳回来 直接到北京，忙碌的一天 #良子的娟 #良子大胃袋 #味真足 #良子味真足 #潮爸小龙哥","creator":"良子大胃袋（味真足）","type":"短视频","published":"2026/12/03","url":"https://www.douyin.com/video/7714996817771352488","videoId":"7714996817771352488","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 45 人","hook":"观看 353.66万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"45","views":"353.66万"},{"id":48015,"rank":15,"title":"北京小龙哥秦磊男装开业大吉 #上热门 #开业","creator":"林熙","type":"短视频","published":"2026/12/02","url":"https://www.douyin.com/video/7714556665564318363","videoId":"7714556665564318363","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 45 人","hook":"观看 326.05万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"45","views":"326.05万"},{"id":48016,"rank":16,"title":"见证好兄弟的成长，每个人的成功都值得我学习！#路易宝哥 @潮爸小龙哥 @秦磊","creator":"路易宝哥","type":"短视频","published":"2026/11/29","url":"https://www.douyin.com/video/7713528442431474982","videoId":"7713528442431474982","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 43 人","hook":"观看 94.12万 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"43","views":"94.12万"},{"id":48017,"rank":17,"title":"贵是贵了些，但它真的超有氛围感呀#听山月车载香薰","creator":"蓝莓🫐","type":"短视频","published":"2026/11/07","url":"https://www.douyin.com/video/7705362693942836646","videoId":"7705362693942836646","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 43 人","hook":"观看 3,719 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"43","views":"3,719"},{"id":48018,"rank":18,"title":"公认好用的热门车载香薰TOP.1#车载香薰 #浅岁车载香薰 #新车礼物 #新车去异味 #香薰测评","creator":"1111","type":"短视频","published":"2026/10/13","url":"https://www.douyin.com/video/7696075540729555560","videoId":"7696075540729555560","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 43 人","hook":"观看 8,574 · 成交 2 人 · 引流支付 ¥1,161.60","orders":2,"exposure":"43","views":"8,574"},{"id":48019,"rank":19,"title":"女朋友给的小浪漫 #图拉斯 #车载好物","creator":"十七","type":"短视频","published":"2026/12/03","url":"https://www.douyin.com/video/7715075030115560426","videoId":"7715075030115560426","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 41 人","hook":"观看 2,905 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"41","views":"2,905"},{"id":48020,"rank":20,"title":"贵是贵了点 但是真的高级#奇瑞汽车#图拉斯#艾瑞泽8#氛围感","creator":"小8","type":"短视频","published":"2026/12/04","url":"https://www.douyin.com/video/7715407424400016498","videoId":"7715407424400016498","sourceType":"非自营视频","metricPeriod":"2026/11/30—2026/12/06","product":"店铺看后搜引流","metric":"引流商品曝光 39 人","hook":"观看 7,313 · 成交 0 人 · 引流支付 ¥0.00","orders":0,"exposure":"39","views":"7,313"}],"competitors":[{"id":"w49-official","store":"图拉斯官方旗舰店","type":"内部对标","priority":"P1 参考","note":"平台最新自然周：2026/11/29—2026/12/05（未覆盖12/06）。手机及配件·短视频榜单；店铺短视频支付区间¥250万—¥500万，合作视频占比75%—80%。<br><br><strong>加冰</strong> · 挑战成功，丝滑透亮，还很扛造 #iPhone17 #苹果钢化膜 #图拉斯钢化膜<br>03/03 · 支付¥10万—¥50万 · 成交1,000—5,000单 · 曝光2.5万—5万人<br><br><strong>大嘴果果呀</strong> · 手机贴AR膜，减少反光、画面清楚<br>11/13 · 支付¥2万—¥10万 · 成交1,000—5,000单 · 曝光25万—50万人<br><br><strong>77爱吃</strong> · iPhone duo适配手机壳<br>11/25 · 支付¥2万—¥10万 · 成交0—250单 · 曝光7.5万—10万人<br><br><strong>是范姐、一颗糖小白</strong> · 同榜合作素材；可在店铺榜单查看原文与区间数据。"},{"id":"w49-digital","store":"图拉斯数码旗舰店","type":"内部对标","priority":"P1 参考","note":"平台最新自然周：2026/11/29—2026/12/05（未覆盖12/06）。手机及配件·短视频榜单；店铺短视频支付区间¥100万—¥250万，自营视频占比50%—55%；已筛非自营达人视频。<br><br><strong>土豆巨巨</strong> · iPhone 18的第一个壳，雪雾壳质感<br>09/10 · 支付¥2万—¥10万 · 成交1,000—5,000单 · 曝光10万—25万人<br><br><strong>吐司耶耶🍞</strong> · 透明壳的高级感<br>11/05 · 支付¥2万—¥10万 · 成交250—1,000单 · 曝光25万—50万人<br><br><strong>77爱吃</strong> · 磨砂质感、不沾指纹<br>10/30 · 支付¥2万—¥10万 · 成交250—1,000单 · 曝光10万—25万人"},{"id":"w49-fast","store":"图拉斯快充旗舰店","type":"内部对标","priority":"P1 参考","note":"平台最新自然周：2026/11/29—2026/12/05（未覆盖12/06）。手机充电器·短视频榜单；店铺短视频支付区间¥50万—¥75万，合作视频占比65%—70%。<br><br><strong>单良不是善良</strong> · 手机充电器还得是图拉斯，安全耐用<br>10/23 · 支付¥2万—¥10万 · 成交250—1,000单 · 曝光10万—25万人<br><br><strong>是珊珊呀</strong> · 伸缩版67W充电器<br>10/02 · 支付¥2万—¥10万 · 成交0—250单 · 曝光10万—25万人<br><br><strong>校长美君君</strong> · iPhone 18充电器<br>10/20 · 支付¥2万—¥10万 · 成交0—250单 · 曝光5万—7.5万人<br><br><strong>西湖区公主、鱼鱼是鱼鱼</strong> · 同榜达人素材。上述为店铺成交区间，不是千川广告消耗。"},{"id":"w49-anker","store":"ANKER安克官方旗舰店","type":"跨品牌","priority":"P1 参考","note":"平台最新自然周：2026/11/29—2026/12/05（未覆盖12/06）。手机及配件·短视频榜单；店铺短视频支付区间¥100万—¥250万，合作视频占比60%—65%。竞对详情权限关闭，达人视频可见但单条成交区间不可见。<br><br><strong>卤蛋测评</strong> · 苹果18充电器怎么选<br>10/16 · 单条指标受限<br><br><strong>长发爸爸</strong> · 手机那么贵，别毁在杂牌充电头<br>11/07 · 单条指标受限"},{"id":"w49-atour","store":"亚朵星球官方旗舰店","type":"跨品牌","priority":"待观察","note":"本周未能在罗盘当前可搜索店铺/类目范围内检索到该店铺，未沿用上周旧榜单，避免把旧数据当成本周。待可搜索范围恢复后补录。"}],"blockers":[{"id":4901,"title":"本周已核：仅媒介达人账户（ID 1882884000959623），统计 11/30—12/06；全域17个、乘方3个计划消耗≥¥1,000。逐计划检查素材明细，按视频素材ID合并全域与乘方后，7条单视频累计消耗≥¥1,000。素材明细合计与计划总消耗差额均低于¥1,000，未见缺失单条能单独越过门槛。","tag":"千川统计口径","status":"done"},{"id":4902,"title":"历史同素材对比：已抓到3条W48基线，其中2条本周上涨、1条回落；另4条本周过千素材在已保存W48媒介达人明细中没有可比记录。没有上周基线的素材不显示虚构涨幅。增长线索不等于已证实二次起量。","tag":"增长核查","status":"done"},{"id":4903,"title":"看后搜运营使用11/30—12/06非自营短视频曝光降序TOP20。罗盘店铺榜单当前最新自然周为11/29—12/05；亚朵星球本周未能在当前可搜索类目范围内检索到，故留空待补。","tag":"平台数据范围","status":"todo"}],"sampleShipmentPeriod":"2026/11/30—2026/12/06","sampleShipments":[{"media":"歪歪","count":11},{"media":"秋秋","count":26},{"media":"景瑶","count":18},{"media":"欣蕾","count":32}],"qianchuanFramesLoaded":true,"qianchuanTop10AuditRevivalLoaded":true,"qianchuanTop10AuditRevivalVersion":3};
+  INITIAL_STORE.activeWeek = latestWeek;
+  INITIAL_STORE.weeks = { [referenceWeek]: INITIAL_STORE.weeks[referenceWeek], [latestWeek]: latestSnapshot };
   let store = loadStore();
   if (!store.weeks[INITIAL_STORE.activeWeek]) {
     store.weeks[INITIAL_STORE.activeWeek] = JSON.parse(JSON.stringify(INITIAL_STORE.weeks[INITIAL_STORE.activeWeek]));
@@ -2283,9 +2284,12 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
-        const referenceWeek = '2026-W48（11.23—11.29）';
         const referenceData = saved.weeks?.[referenceWeek] || INITIAL_STORE.weeks[referenceWeek];
-        const migrated = { ...saved, activeWeek: referenceWeek, weeks: { [referenceWeek]: referenceData } };
+        const savedLatest = saved.weeks?.[latestWeek];
+        const latestData = Number(savedLatest?.dataRevision || 0) < Number(latestSnapshot.dataRevision || 0)
+          ? JSON.parse(JSON.stringify(latestSnapshot))
+          : (savedLatest || JSON.parse(JSON.stringify(latestSnapshot)));
+        const migrated = { ...saved, activeWeek: latestWeek, weeks: { [referenceWeek]: referenceData, [latestWeek]: latestData } };
         if (JSON.stringify(saved) !== JSON.stringify(migrated)) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
         }
@@ -2363,6 +2367,17 @@
     const totalOrders = list.reduce((s, m) => s + Number(m.orders || 0), 0);
     const avgRoi = list.length ? list.reduce((s, m) => s + Number(m.roi || 0), 0) / list.length : 0;
     const best = list.reduce((b, m) => (m.roi > (b?.roi || 0) ? m : b), null);
+
+    const account = wkData().accountSummary;
+    document.getElementById('weekStatusTag').textContent = wkData().accountName ? `${wkData().accountName} · 全域 + 乘方 · ${wkData().period || ''}` : '参考周 11.23—11.29';
+    document.getElementById('revivalIntro').textContent = wkData().revivalIntro || '按媒介达人账户同素材ID比较相邻两周消耗；上涨是二次起量线索，不等于已经证实二次起量。';
+    document.getElementById('top20PeriodLabel').textContent = wkData().top20.length ? `${wkData().top20[0].sourceType || '非自营短视频'} · ${wkData().top20[0].metricPeriod || ''} · 按引流商品曝光降序` : '按本周罗盘数据更新';
+    document.getElementById('weekSummary').innerHTML = account ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)">
+      <div><small style="color:var(--muted)">账户周消耗</small><div class="num" style="font-size:20px;font-weight:800">¥${account.spend.toLocaleString('zh-CN',{minimumFractionDigits:2})}</div></div>
+      <div><small style="color:var(--muted)">整体成交金额</small><div class="num" style="font-size:20px;font-weight:800">¥${account.gmv.toLocaleString('zh-CN',{minimumFractionDigits:0})}</div></div>
+      <div><small style="color:var(--muted)">按成交金额加权 ROI</small><div class="num" style="font-size:20px;font-weight:800">${account.weightedROI.toFixed(2)}</div></div>
+      <div><small style="color:var(--muted)">订单 / 达标计划</small><div class="num" style="font-size:20px;font-weight:800">${account.orders} 单 · ${account.planCoverage}</div></div>
+      <div style="grid-column:1/-1;color:var(--muted);font-size:12px">全域 ¥${account.globalSpend.toLocaleString('zh-CN',{minimumFractionDigits:2})} · 乘方 ¥${account.cfSpend.toLocaleString('zh-CN',{minimumFractionDigits:2})}。加权 ROI = 两渠道成交金额合计 ÷ 消耗合计；余额为 ${account.balanceAt} 快照。</div></div>` : '';
 
     document.getElementById('kpiGrid').innerHTML = `
       <div class="kpi">
@@ -2458,9 +2473,9 @@
     const list = wkData().materials;
     const map = {};
     list.forEach(m => {
-      if (!map[m.media]) map[m.media] = { spend: 0, roiSum: 0, count: 0 };
+      if (!map[m.media]) map[m.media] = { spend: 0, roiWeighted: 0, count: 0 };
       map[m.media].spend += m.spend;
-      map[m.media].roiSum += m.roi;
+      map[m.media].roiWeighted += m.spend * m.roi;
       map[m.media].count += 1;
     });
 
@@ -2471,7 +2486,7 @@
       ? entries.map(([name, info]) => `
         <div class="media-item">
           <div class="media-row-top">
-            <span>${name} <small style="color:var(--muted); font-weight:400;">(${info.count}条 · 均ROI ${(info.roiSum / info.count).toFixed(2)})</small></span>
+            <span>${name} <small style="color:var(--muted); font-weight:400;">(${info.count}条 · 加权ROI ${(info.roiWeighted / info.spend).toFixed(2)})</small></span>
             <span class="num">¥${info.spend.toLocaleString('zh-CN', { maximumFractionDigits: 0 })}</span>
           </div>
           <div class="bar-bg"><div class="bar-fill" style="width:${(info.spend / maxS) * 100}%"></div></div>
@@ -2508,11 +2523,11 @@
           <div class="creative-title">${m.title}</div>
           <div class="creative-meta">
             <span>${m.product || '未分类'}</span>
-            ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--accent); text-decoration:none; font-weight:600;">${m.linkVerified === false ? "🎵 原视频 ↗" : "🎵 原视频 ↗"}</a>` : ''}
+            ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--accent); text-decoration:none; font-weight:600;">🎵 原视频 ↗</a>` : `<span style="font-size:11px;color:var(--muted)">原视频链接待核 · 素材ID ${m.videoId || '—'}</span>`}
           </div>
         </td>
         <td><strong>${m.creator || "待核对"}</strong><br><span style="color:var(--muted)">${m.media}</span></td>
-        <td class="num"><strong>¥${m.spend.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</strong>${m.orders ? `<br><small style="color:var(--muted)">${m.orders} 单</small>` : ''}</td>
+        <td class="num"><strong>¥${m.spend.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</strong>${m.orders ? `<br><small style="color:var(--muted)">${m.orders} 单${m.orderBasis ? ` · ${m.orderBasis}` : ''}</small>` : ''}</td>
         <td><span class="roi-pill ${q.cls} num">${Number(m.roi).toFixed(2)}</span></td>
         <td><span class="delta ${q.cls}">${q.label}</span></td>
         <td>${(m.tags || []).map(t => `<span class="hook-chip">${t}</span>`).join('') || '<span style="color:var(--muted); font-size:12px;">待打标</span>'}</td>
@@ -2524,7 +2539,8 @@
   function renderOverviewTable() {
     const list = [...wkData().materials].sort((a, b) => b.spend - a.spend);
     const avgSpend = list.length ? list.reduce((s, m) => s + m.spend, 0) / list.length : 0;
-    const avgRoi = list.length ? list.reduce((s, m) => s + m.roi, 0) / list.length : 0;
+    const quadrantSpend = list.reduce((s, m) => s + m.spend, 0);
+    const avgRoi = quadrantSpend ? list.reduce((s, m) => s + m.spend * m.roi, 0) / quadrantSpend : 0;
     document.getElementById('overviewTableBody').innerHTML = list.length
       ? list.map((m, i) => materialRowHTML(m, i, avgSpend, avgRoi, false)).join('')
       : `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--muted);">本周暂无素材数据</td></tr>`;
@@ -2540,7 +2556,8 @@
     const q = document.getElementById('matSearch').value.trim().toLowerCase();
     const sortBy = document.getElementById('sortSelect').value;
     const avgSpend = list.length ? list.reduce((s, m) => s + m.spend, 0) / list.length : 0;
-    const avgRoi = list.length ? list.reduce((s, m) => s + m.roi, 0) / list.length : 0;
+    const quadrantSpend = list.reduce((s, m) => s + m.spend, 0);
+    const avgRoi = quadrantSpend ? list.reduce((s, m) => s + m.spend * m.roi, 0) / quadrantSpend : 0;
 
     const filtered = list
       .filter(m => mediaFilter === '全部' || m.media === mediaFilter)
@@ -2705,8 +2722,9 @@
     if (!m) return;
     inspectedId = id;
 
-    const avgSpend = list.reduce((s, x) => s + x.spend, 0) / list.length;
-    const avgRoi = list.reduce((s, x) => s + x.roi, 0) / list.length;
+    const avgSpend = list.length ? list.reduce((s, x) => s + x.spend, 0) / list.length : 0;
+    const roiWeight = list.reduce((s, x) => s + x.spend, 0);
+    const avgRoi = roiWeight ? list.reduce((s, x) => s + x.spend * x.roi, 0) / roiWeight : 0;
     const q = getQuadrant(m, avgSpend, avgRoi);
 
     const badge = document.getElementById('insQuadrant');
@@ -2714,10 +2732,14 @@
     badge.className = 'delta ' + q.cls;
 
     document.getElementById('insTitle').textContent = m.title;
-    document.getElementById('insMeta').textContent = `达人：${m.creator || "待核对"} · 媒介：${m.media} · 产品：${m.product || '未分类'}${m.orders ? ` · ${m.orders} 单` : ''}`;
+    document.getElementById('insMeta').textContent = `达人：${m.creator || "待核对"} · 媒介：${m.media} · 产品：${m.product || '未分类'}${m.orders ? ` · ${m.orders} 单${m.orderBasis ? ` · ${m.orderBasis}` : ''}` : ''}`;
     document.getElementById('insSpend').textContent = `¥${m.spend.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}`;
     document.getElementById('insRoi').textContent = m.roi.toFixed(2);
-    document.getElementById('insLink').href = m.url || '#';
+    const insLink = document.getElementById('insLink');
+    insLink.href = m.url || '#';
+    insLink.textContent = m.url ? '🎵 打开原视频' : '原视频链接待核验';
+    insLink.style.pointerEvents = m.url ? 'auto' : 'none';
+    insLink.style.opacity = m.url ? '1' : '.55';
     document.getElementById('insNote').value = m.note || '';
 
     renderInspectorTags(m.tags || []);
