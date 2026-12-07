@@ -778,7 +778,6 @@
       <span class="delta delta-hot" id="weekStatusTag">媒介达人 · 全域 + 乘方</span>
       </div>
 
-      <div id="weekSummary" style="margin:0 0 16px;"></div>
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="overview-grid">
@@ -2368,17 +2367,7 @@
     const avgRoi = list.length ? list.reduce((s, m) => s + Number(m.roi || 0), 0) / list.length : 0;
     const best = list.reduce((b, m) => (m.roi > (b?.roi || 0) ? m : b), null);
 
-    const account = wkData().accountSummary;
     document.getElementById('weekStatusTag').textContent = wkData().accountName ? `${wkData().accountName} · 全域 + 乘方 · ${wkData().period || ''}` : '参考周 11.23—11.29';
-    document.getElementById('revivalIntro').textContent = wkData().revivalIntro || '按媒介达人账户同素材ID比较相邻两周消耗；上涨是二次起量线索，不等于已经证实二次起量。';
-    document.getElementById('top20PeriodLabel').textContent = wkData().top20.length ? `${wkData().top20[0].sourceType || '非自营短视频'} · ${wkData().top20[0].metricPeriod || ''} · 按引流商品曝光降序` : '按本周罗盘数据更新';
-    document.getElementById('weekSummary').innerHTML = account ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)">
-      <div><small style="color:var(--muted)">账户周消耗</small><div class="num" style="font-size:20px;font-weight:800">¥${account.spend.toLocaleString('zh-CN',{minimumFractionDigits:2})}</div></div>
-      <div><small style="color:var(--muted)">整体成交金额</small><div class="num" style="font-size:20px;font-weight:800">¥${account.gmv.toLocaleString('zh-CN',{minimumFractionDigits:0})}</div></div>
-      <div><small style="color:var(--muted)">按成交金额加权 ROI</small><div class="num" style="font-size:20px;font-weight:800">${account.weightedROI.toFixed(2)}</div></div>
-      <div><small style="color:var(--muted)">订单 / 达标计划</small><div class="num" style="font-size:20px;font-weight:800">${account.orders} 单 · ${account.planCoverage}</div></div>
-      <div style="grid-column:1/-1;color:var(--muted);font-size:12px">全域 ¥${account.globalSpend.toLocaleString('zh-CN',{minimumFractionDigits:2})} · 乘方 ¥${account.cfSpend.toLocaleString('zh-CN',{minimumFractionDigits:2})}。加权 ROI = 两渠道成交金额合计 ÷ 消耗合计；余额为 ${account.balanceAt} 快照。</div></div>` : '';
-
     document.getElementById('kpiGrid').innerHTML = `
       <div class="kpi">
         <div class="kpi-top"><span>消耗过千素材数</span><span class="delta delta-up">达标 ≥ ¥1,000</span></div>
