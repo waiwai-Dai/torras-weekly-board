@@ -803,7 +803,7 @@
         <div class="card">
           <div class="card-head">
             <h2>👥 媒介贡献与爆款基因</h2>
-            <span>消耗占比 & 加权平均 ROI</span>
+            <span>消耗占比 & 平均ROI</span>
           </div>
           <div class="card-body">
             <div class="media-list" id="mediaBreakdown"></div>
@@ -2480,7 +2480,7 @@
       ? entries.map(([name, info]) => `
         <div class="media-item">
           <div class="media-row-top">
-            <span>${name} <small style="color:var(--muted); font-weight:400;">(${info.count}条 · 加权ROI ${(info.roiWeighted / info.spend).toFixed(2)})</small></span>
+            <span>${name} <small style="color:var(--muted); font-weight:400;">(${info.count}条 · 平均ROI ${(info.roiWeighted / info.spend).toFixed(2)})</small></span>
             <span class="num">¥${info.spend.toLocaleString('zh-CN', { maximumFractionDigits: 0 })}</span>
           </div>
           <div class="bar-bg"><div class="bar-fill" style="width:${(info.spend / maxS) * 100}%"></div></div>
