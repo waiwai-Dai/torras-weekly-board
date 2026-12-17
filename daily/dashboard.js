@@ -129,14 +129,14 @@ function app({x,days,requested,offline,shared}){
         const r=refunds(t),p=r[0];if(!p)return [];
         const net=t.net1h==null||!(t.spend>0)?null:t.net1h/t.spend;
         const share=t.refundAmount>0?Math.round(1000*refundOf(p)/t.refundAmount)/10:null;
-        const extra=p.orders==null?'':'；'+fmt(p.orders,'orders')+' 单';
+        const extra=p.orders==null?'':'；计划总成交 '+fmt(p.orders,'orders')+' 单';
         const note='1h 退款 '+money(refundOf(p))+(share==null?'':'（该渠道 '+share.toFixed(1)+'%）')+extra;
         return [button(p,p.creator||p.name,note+'；渠道支付 ROI '+fmt(roiOf(t),'roi')+'，1h 净成交÷消耗 '+fmt(net,'roi'))];
       });
       adviceItems.innerHTML='<div class="advice-list">'+
         lead('先排查无成交消耗','先看各渠道消耗最高的零成交计划，对照素材的曝光、点击和商品页承接。缺点击数据时，不判断问题归因。',zeros)+
         lead('复看当天转化素材','从当天 ROI 高于本渠道整体、且已成交的计划里，先复看净成交较高的一条。关注是哪条素材在带单，而不是马上加预算。',candidates)+
-        lead('把退款单独复核','先查退款金额最高的计划和对应退款原因。1h 净成交÷消耗只用于看退款影响，不等于支付 ROI；样本少时尤其要谨慎。',refundFocus)+
+        lead('把退款单独复核','先核对退款金额最高的计划和退款原因，不把计划退款归到某条视频。1h 净成交÷消耗不等于支付 ROI；总成交单量用于判断样本大小。',refundFocus)+
         '</div>';
     }
   }
