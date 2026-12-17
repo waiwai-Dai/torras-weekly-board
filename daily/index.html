@@ -1723,6 +1723,73 @@ details[open] > summary .chev svg {
   .card, .kpi-card, .foot { box-shadow: none; border-color: #d0cdc5; }
   .pane, .plan, .video, .advice-lane { break-inside: avoid; }
 }
+
+summary .val label { pointer-events:none; }
+/* Follow the existing ledger's channel colors, spacing and type scale. */
+.kpi-delta { font-size:12px; color:var(--muted); margin-top:5px; }
+.kpi-delta b { font-weight:650; color:var(--ink-2); }
+.kpi-delta .up { color:var(--cf); }
+.kpi-delta .down { color:var(--risk); }
+.kpi-label { white-space:nowrap; }
+.kpi-top, .ledger-head-left { flex-wrap:wrap; }
+#copy-feedback, .ledger-note, .plan-actions, .trend-note, #todo-status {
+  color:var(--muted); font-size:12px; line-height:1.55;
+}
+#copy-feedback { margin-top:-10px; text-align:right; color:var(--cf); }
+#copy-fallback { padding:16px; }
+#copy-text { width:100%; min-height:200px; margin-top:10px; line-height:1.55; font:inherit; border:1px solid var(--line); padding:10px; }
+#trends { padding:18px 20px; }
+.trend-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:13px; }
+.trend-graph { margin:0; border-top:1px solid var(--line); padding-top:10px; min-width:0; }
+.trend-graph figcaption, .trend-header, .todo-tools, .plan-actions { display:flex; flex-wrap:wrap; align-items:center; gap:5px 12px; }
+.trend-graph figcaption { font-size:13px; }
+.trend-graph figcaption strong { margin-right:auto; }
+.trend-header { justify-content:space-between; }
+.trend-graph svg { stroke:none; display:block; width:100%; margin-top:4px; max-height:172px; }
+.trend-graph svg text { fill:var(--muted); font:12px system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+.trend-graph .cf-value, .trend-graph .qy-value { color:var(--cf); font-weight:650; font-size:12px; }
+.trend-graph .qy-value { color:var(--qy); }
+.trend-values { margin-top:12px; font-size:12px; color:var(--ink-2); }
+.trend-values summary, .tail summary { font-weight:630; display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.trend-values div { overflow:auto; }
+.trend-values table { min-width:420px; width:100%; font-size:12px; margin-top:8px; border-collapse:collapse; text-align:right; }
+.trend-values td,.trend-values th { padding:6px; border-top:1px solid var(--line); }
+.trend-values th:first-child { text-align:left; }
+.trend-note { margin-top:8px; }
+.burn-alert { border:1px solid var(--risk-border); border-radius:var(--radius-sm); background:var(--risk-soft); color:var(--risk); padding:12px 14px; }
+.burn-alert h3 { font-size:14px; margin-bottom:4px; }
+.burn-alert button { display:flex; align-items:center; justify-content:space-between; gap:8px 14px; width:100%; flex-wrap:wrap; text-align:left; padding:6px 0; color:inherit; background:none; border:none; white-space:normal; overflow-wrap:anywhere; }
+.burn-alert button:hover { text-decoration:underline; }
+.burn-tag, .todo-tag, .flag-tag { font-size:11.5px; color:var(--risk); background:var(--risk-soft); border-radius:5px; padding:2px 6px; font-weight:650; }
+.todo-tag { color:var(--ink-2); background:var(--surface-3); }
+.flag-tag { color:var(--warn); background:var(--warn-soft); }
+.cluster > summary { border-top:1px solid var(--line); }
+.cluster:is([open],:hover) > summary { background:var(--surface-2); }
+.cluster[open] > .plan > summary { border-left:3px solid var(--line-strong); }
+.cluster-amount { margin-top:5px; font-size:12px; color:var(--ink-2); line-height:1.55; }
+.cluster-amount .cf-value { color:var(--cf); }
+.cluster-amount .qy-value { color:var(--qy); }
+.cluster .spend-bar.group i { background:var(--ink-2); }
+.todo-tools { justify-content:space-between; }
+.todo-tools button { font-size:12.5px; padding:0 12px; }
+.plan-actions { border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px; }
+.plan-actions select { min-height:32px; font-size:13px; }
+.plan-actions label { color:var(--ink-2); font-weight:600; }
+.traffic { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; color:var(--ink-2); font-size:12px; margin-top:5px; }
+.traffic > span { overflow-wrap:anywhere; }
+.tail > summary { padding:11px 14px; color:var(--ink-2); border-top:1px solid var(--line); background:var(--surface-2); font-size:12.5px; }
+.tail[open] .collapsed-label, .tail:not([open]) .expanded-label { display:none; }
+@media (max-width:740px) { .trend-grid { grid-template-columns:1fr; gap:6px; } #trends { padding:14px; } }
+@media (max-width:640px) {
+  .ledger-head .switch { width:100%; }
+  .topbar-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .topbar-actions .input-wrap { grid-column:1/-1; }
+  #copy-report, #export { padding:0 6px; }
+  .kpi-top { gap:3px; }
+  .trend-graph svg text { font-size:16px; }
+}
+@media (max-width:370px) { .kpi-card:not(.kpi-hero) .kpi-val {font-size:19px;} .val {font-size:12px;} .grid,.vtable .grid {column-gap:4px;} }
+@media print { .plan-actions,.todo-tools,#copy-feedback,#copy-fallback {display:none!important;} }
 </style>
 </head>
 <body>
@@ -1819,12 +1886,18 @@ details[open] > summary .chev svg {
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
           <select id="date" class="date-select" aria-label="统计日期"></select>
         </div>
+        <button id="copy-report" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg>复制日报话术</button>
         <button id="export" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
           导出明细
         </button>
       </div>
     </header>
+    <p id="copy-feedback" role="status" hidden></p>
+    <section id="copy-fallback" class="card" hidden>
+      <div class="sec-head"><label for="copy-text">浏览器不允许直接复制，请手动复制下方摘要</label><button id="close-copy">收起</button></div>
+      <textarea id="copy-text" readonly></textarea>
+    </section>
 
     <nav class="mobile-nav" aria-label="快捷跳转">
       <a href="#overview" class="active">今日总览</a>
@@ -1858,6 +1931,7 @@ details[open] > summary .chev svg {
       </section>
     </div>
 
+    <section id="trends" class="card" hidden aria-labelledby="trends-title"></section>
     <section id="advice" class="card advice" aria-labelledby="advice-heading" hidden>
       <div class="sec-head">
         <h2 id="advice-heading">数据复盘建议</h2>
@@ -1872,6 +1946,11 @@ details[open] > summary .chev svg {
         <div class="ledger-head-left">
           <h2 id="plan-title" tabindex="-1">计划明细</h2>
           <span aria-live="polite" id="amount"></span>
+        </div>
+        <div class="switch" aria-label="汇总方式" role="group">
+          <button type="button" data-view="plan" aria-pressed="true">按计划</button>
+          <button type="button" data-view="creator" aria-pressed="false">按达人</button>
+          <button type="button" data-view="category" aria-pressed="false">按品类</button>
         </div>
       </div>
 
@@ -1913,6 +1992,11 @@ details[open] > summary .chev svg {
         </div>
       </div>
 
+      <div class="todo-tools">
+        <p id="todo-status" role="status"></p>
+        <button type="button" id="export-todos" disabled>导出调整清单</button>
+      </div>
+      <p class="ledger-note" id="view-note" hidden></p>
       <div class="card list" id="list"></div>
     </section>
 
@@ -1925,6 +2009,11 @@ details[open] > summary .chev svg {
         <p>按北京时间自然日统计，仅包含「歪歪」当日消耗满 ¥20 的计划。支付 ROI = 整体成交金额 ÷ 消耗。两渠道 ROI 用合计金额算，不是两边 ROI 取平均。视频明细按计划计数，同一视频出现在多个计划时不去重。</p>
         <p>「主力」为按视频消耗降序累计覆盖到计划消耗 80% 的视频，含跨过门槛的那条。视频金额不重复计入计划。视频消耗未对齐时，以计划为准。</p>
         <p>1 小时退款率 = 1 小时内退款金额 ÷ 整体成交金额。1 小时退款金额可用整体成交金额减 1 小时净成交金额核对，原始口径缺失时不推断。计划与视频成交额的差异不分摊；未获取的指标为“—”。CSV 导出保留当前筛选到的计划及其全部已核实视频。</p>
+        <p>近 7 日以所选日为止，按自然日等距绘制。前一日缺报或未核实不跨日比较；前值为零不计算相对涨跌幅。ROI 比较未取整比值，退款率比较百分点，先算差再四舍五入。缺口不补零。</p>
+        <p>连续空耗仅限近 7 天：截至所选日连续至少 2 天各花满 ¥20，逐日 GMV 和成交单均为零，累计超过 ¥300。按渠道、完整计划名、达人名逐日唯一匹配；没有公开 ID，仅为同名线索。重名、改名、缺报、未达门槛或指标不明即中断，不自动操作。</p>
+        <p>聚合按筛选后的计划统计，达人按计划署名归组。品类从计划名和视频标题推断，非实际 SKU。混合计划不拆分金额。分组 ROI 与退款率按金额重算，数据缺失不取零。</p>
+        <p>CTR = 点击 ÷ 曝光，CPC = 消耗 ÷ 点击，CPM = 消耗 ÷ 曝光 × 1,000。分母为零或缺值显示“—”。消耗 ≥ ¥10 且曝光 ≤ 1、点击数高于曝光数，或点击 ≥ 50 且 CTR ≥ 5% 但 GMV 为零，标记供人工核对，不代表已确认异常或具体原因。</p>
+        <p>复制摘要以所选日全部达标计划为准；调整清单仅导出当日在本浏览器内标记的计划，不受当前筛选影响。不会把标记发往千川。</p>
         <div id="source"></div>
       </div>
     </details>
@@ -1932,6 +2021,7 @@ details[open] > summary .chev svg {
     <noscript>请启用 JavaScript 后查看日报。</noscript>
   </main>
 </div>
-<script defer src="./dashboard.js?v=20261217r1"></script>
+<script defer src="./metrics.js?v=20261217r2"></script>
+<script defer src="./dashboard.js?v=20261217r2"></script>
 </body>
 </html>
