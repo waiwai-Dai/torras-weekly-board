@@ -97,6 +97,49 @@ function app({x,days,requested,offline,shared}){
     $('#review-note').hidden=false;
     $('#review-note').innerHTML='无成交计划占总消耗 <b>'+noSaleShare.toFixed(1)+'%</b>。这里的「无成交」只指统计日后台整体成交金额为 ¥0。';
   }
+  // Advice is computed from the same public report; no thresholds/edits from the ad platform.
+  const advice=$('#advice'), adviceItems=$('#advice-items');
+  if(advice&&adviceItems){
+    let safe=channels.filter(t=>t.status==='complete'&&t.plans>0);
+    if(safe.length){
+      advice.hidden=false;
+      const inside=t=>plans.filter(p=>p.channel===t.channel);
+      const split=t=>inside(t).filter(p=>p.gmv===0);
+      const largestZero=t=>split(t).slice().sort(spendOrder)[0];
+      const byEvidence=(a,b)=>{
+        const ga=a.net1h??a.gmv,gb=b.net1h??b.gmv;
+        return gb-ga||b.orders-a.orders||b.spend-a.spend;
+      };
+      const replay=t=>inside(t).filter(p=>p.orders>0&&p.gmv>0&&p.roi!=null&&roiOf(t)!=null&&p.roi>roiOf(t)).sort(byEvidence)[0];
+      const refunds=t=>inside(t).filter(p=>refundOf(p)>0).sort((a,b)=>refundOf(b)-refundOf(a));
+      const button=(p,title,body)=>'<button class="advice-link" data-signal-type="plan" data-signal-val="'+esc(p.key)+'"><span><strong>'+esc(p.channel+' · '+title)+'</strong><small>'+esc(body)+'</small></span>'+chevron+'</button>';
+      const text=(name,body)=>'<div class="advice-link-text"><strong>'+esc(name)+'</strong> <span>'+esc(body)+'</span></div>';
+      const lead=(title,desc,arr)=>'<article><h3>'+title+'</h3><p>'+desc+'</p>'+(arr.length?'<ul>'+arr.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<p>目前没有符合本项的已核实计划。</p>')+'</article>';
+      const zeros=safe.flatMap(t=>{
+        const p=largestZero(t),n=split(t).length;
+        if(!p)return [];
+        return [button(p,p.creator||p.name,n+' 个零成交计划共 '+money(sum(split(t),'spend'))+'；先查这条 '+money(p.spend))];
+      });
+      const candidates=safe.flatMap(t=>{
+        const p=replay(t);
+        if(!p)return [];
+        return [button(p,p.creator||p.name,'支付 ROI '+fmt(p.roi,'roi')+' vs 渠道 '+fmt(roiOf(t),'roi')+'；'+p.orders+' 单；1h 净成交 '+money(p.net1h))];
+      });
+      const refundFocus=safe.flatMap(t=>{
+        const r=refunds(t),p=r[0];if(!p)return [];
+        const net=t.net1h==null||!(t.spend>0)?null:t.net1h/t.spend;
+        const share=t.refundAmount>0?Math.round(1000*refundOf(p)/t.refundAmount)/10:null;
+        const extra=p.orders==null?'':'；'+fmt(p.orders,'orders')+' 单';
+        const note='1h 退款 '+money(refundOf(p))+(share==null?'':'（该渠道 '+share.toFixed(1)+'%）')+extra;
+        return [button(p,p.creator||p.name,note+'；渠道支付 ROI '+fmt(roiOf(t),'roi')+'，1h 净成交÷消耗 '+fmt(net,'roi'))];
+      });
+      adviceItems.innerHTML='<div class="advice-list">'+
+        lead('先排查无成交消耗','先看各渠道消耗最高的零成交计划，对照素材的曝光、点击和商品页承接。缺点击数据时，不判断问题归因。',zeros)+
+        lead('复看当天转化素材','从当天 ROI 高于本渠道整体、且已成交的计划里，先复看净成交较高的一条。关注是哪条素材在带单，而不是马上加预算。',candidates)+
+        lead('把退款单独复核','先查退款金额最高的计划和对应退款原因。1h 净成交÷消耗只用于看退款影响，不等于支付 ROI；样本少时尤其要谨慎。',refundFocus)+
+        '</div>';
+    }
+  }
   let filter='全部',signalType='',signalVal='',shown=[],opened=new Set();
   const updateSignal=()=>{
     $('.active-signal').hidden=!signalType;

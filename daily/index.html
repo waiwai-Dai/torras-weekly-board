@@ -117,6 +117,23 @@ details[open] .chev svg{transform:rotate(180deg)}
 @media(max-width:350px){main{padding-inline:.62rem}.kpi b{font-size:1.33rem}.val,.compare{font-size:.875rem}.compare tbody th{font-size:.81rem}.mix-row{column-gap:.37rem}.signal{column-gap:.35rem}.signal .side b{font-size:1.02rem}.date button{padding-inline:.57rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:#fff}.date,.controls,.signal svg{display:none}.overview,.pane,.list{border-color:#c3ceda}.pane,.plan,.video{break-inside:avoid}main{width:100%;padding:0}}
+
+.advice{margin:0 0 1.4rem}
+.advice-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:.7rem}
+.advice-list article{min-width:0;padding:.85rem 1rem .5rem}
+.advice-list article:first-child{padding-left:0}.advice-list article:last-child{padding-right:0}
+.advice-list article+article{border-left:1px solid var(--line)}
+.advice-list h3{line-height:1.45;margin-bottom:.35rem;color:var(--blue)}
+.advice-list p{font-size:.875rem;color:var(--sub);margin-bottom:.55rem;line-height:1.58}
+.advice-list ul{padding:0;margin:.55rem 0 0;list-style:none}
+.advice-list li+li{margin-top:.4rem}
+.advice-link{width:100%;display:flex;justify-content:space-between;align-items:flex-start;text-align:left;white-space:normal;line-height:1.42;gap:.35rem;padding:.45rem .6rem;color:var(--blue);background:#f5f8fc;min-height:44px}
+.advice-link>span:first-child{min-width:0;overflow-wrap:anywhere}
+.advice-link strong{display:block;color:var(--ink)}.advice-link small{display:block;font:inherit;font-weight:450;color:var(--sub);margin-top:.18rem}
+.advice-link svg{width:13px;height:13px;margin-top:.18rem}
+.advice-subtitle{font-weight:550;font-size:.885rem}
+.advice-note{border-top:1px solid var(--line);margin-top:.45rem;padding-top:.63rem;font-size:.875rem;color:var(--sub);line-height:1.52}
+@media(max-width:900px){.advice-list{grid-template-columns:1fr}.advice-list article{padding:.75rem 0}.advice-list article+article{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -131,6 +148,11 @@ details[open] .chev svg{transform:rotate(180deg)}
  <section id="channels" class="pane" aria-labelledby="compare-title"><div class="sec-head"><h2 id="compare-title">渠道对照</h2><p>乘方 / 全域</p></div><div id="cards"></div></section>
  <section id="review" class="pane" aria-labelledby="review-title"><div class="sec-head"><h2 id="review-title">今日先看</h2><p>点击定位到对应计划</p></div><div id="signals"></div><p id="review-note" class="review-note" hidden></p></section>
 </div>
+<section id="advice" class="pane advice" aria-labelledby="advice-heading" hidden>
+ <div class="sec-head"><h2 id="advice-heading">数据复盘建议</h2><p>基于所选日期 · 只供人工复核</p></div>
+ <div id="advice-items"></div>
+ <p class="advice-note">只看该日达标计划。单日数据不能证明长期表现，也不用于自动调整投放。</p>
+</section>
 <section id="content" class="ledger" hidden aria-labelledby="plan-title">
  <div class="sec-head plan-heading"><h2 id="plan-title" tabindex="-1">计划明细</h2><span aria-live="polite" id="amount"></span></div>
  <div class="controls"><div class="tools">
