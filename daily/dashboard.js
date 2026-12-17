@@ -1,4 +1,4 @@
-function app({ x, days, requested, offline, shared, week }) {
+function app({ x, days, requested, offline, shared, week, range }) {
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
   const esc = v => String(v ?? '').replace(/[<>&"']/g, t => ({
@@ -21,15 +21,74 @@ function app({ x, days, requested, offline, shared, week }) {
   const yesterday = new Date(Date.now() + 8 * 36e5 - 864e5).toISOString().slice(0, 10);
   const options = offline ? [x.date] : days;
 
+  const dayLink=d=>'?day='+encodeURIComponent(d)+'#overview';
+  const dateQuery=(a,b)=>'?from='+encodeURIComponent(a)+'&to='+encodeURIComponent(b)+'#overview';
+  const spanLabel=range?range.from+' 至 '+range.to:'';
+  const fallback=days.includes(requested)?requested:days[0];
+  const single=$('#singleMode'), multi=$('#rangeMode');
+  single.disabled=multi.disabled=!days.length;
+  single.setAttribute('aria-pressed',String(!range));
+  multi.setAttribute('aria-pressed',String(!!range));
+  single.onclick=()=>{if(range) location.assign(dayLink(days.includes(range.to)?range.to:fallback));};
+  multi.onclick=()=>{
+    if(range) {$('#rangeFrom').focus(); return;}
+    const monday=M.calendar(fallback).reverse().find(d=>new Date(d+'T00:00:00Z').getUTCDay()===1);
+    location.assign(dateQuery(monday<days.at(-1)?days.at(-1):monday,fallback));
+  };
+  if(range){
+    document.body.classList.add('range-mode');
+    $('#date').closest('.input-wrap').hidden=true;
+    $('#rangeForm').hidden=false;
+    const start=$('#rangeFrom'),end=$('#rangeTo'),hint=$('#rangeHint');
+    for(const input of [start,end]){
+      input.min=days.at(-1)||'';input.max=days[0]||'';
+      input.value=input===start?range.from:range.to;
+      input.setAttribute('aria-describedby','rangeHint');
+    }
+    const fieldCheck=()=>{
+      const error=rangeError(start.value,end.value,days);
+      hint.textContent=error||(start.value===range.from&&end.value===range.to
+        ? '北京时间，含首尾两天' : '日期已改，点「查看合计」更新下方数据');
+      hint.classList.toggle('error',!!error);
+      const dirty=!!error || start.value!==range.from || end.value!==range.to;
+      document.body.classList.toggle('range-dirty',dirty);
+      $('#copy-report').disabled=$('#export').disabled=dirty||!range.days.length||range.days.some(d=>!d.row);
+      for(const field of [start,end]) field.setAttribute('aria-invalid',String(!!error));
+      return !error;
+    };
+    start.oninput=end.oninput=fieldCheck;
+    window.addEventListener('pageshow',e=>{ if(e.persisted) fieldCheck(); });
+    $('#rangeForm').onsubmit=e=>{
+      e.preventDefault();
+      if(fieldCheck()) location.assign(dateQuery(start.value,end.value));
+      else (start.validity.valid?end:start).focus();
+    };
+    $('#sidebar-filters').hidden=$('#nav-content').hidden=$('.mobile-nav [href="#content"]').hidden=true;
+    $('#copy-report').lastChild.textContent='复制区间摘要';
+    $('#export').lastChild.textContent='导出区间汇总';
+    if(range.error){
+      fieldCheck();
+      document.body.classList.remove('range-dirty');
+      $('#rangeHint').textContent=range.error;
+      $('#page-heading').textContent='区间汇总';
+      $('#overview').innerHTML='<div class="card" style="padding:18px"><h2 id="overview-title">请选择有效的日期区间</h2><p class="scope-lead">'+esc(range.error)+'</p></div>';
+      $('#sidebar-status').textContent='所选区间无效';
+      return;
+    }
+  }
+
+  $('#export').title=range?'导出全计划区间汇总、分渠道和逐日数据':'仅导出当前筛选到的日消耗满 ¥20 的计划及视频';
   $('#date').innerHTML = (!x && options.length ? '<option value="" disabled selected>请选择已核实日期</option>' : '') + (options.length
     ? options.map(d => '<option value="' + d + '" ' + (x?.date === d ? 'selected' : '') + '>' + dateLabel(d) + '</option>').join('')
     : '<option>暂无统计日期</option>');
   $('#date').disabled = !options.length || (options.length < 2 && !!x);
   $('#date').onchange = e => location.assign('?day=' + encodeURIComponent(e.target.value));
 
-  if (!x) {
+  if (!x && !range) {
+    $('#copy-report').disabled=true;
+    const listed=days.includes(requested);
     $('#overview').classList.add('empty-card');
-    $('#overview').innerHTML = '<h2 id="overview-title">暂无已核实日报</h2><p class="scope">' + esc(requested || '所选日期') + '无日报。请切换到其他日期或稍后刷新。</p>';
+    $('#overview').innerHTML = '<h2 id="overview-title">暂无已核实日报</h2><p class="scope">' + esc(requested || '所选日期') + (listed?' 暂时读取失败，请重试。':' 无日报。请切换到其他日期或稍后刷新。')+'</p>';
     $('#readout').hidden = true;
     $('#advice').hidden = true;
     $('#export').disabled = true;
@@ -39,27 +98,39 @@ function app({ x, days, requested, offline, shared, week }) {
     return;
   }
 
-  document.title = x.date + ' · 歪歪的千川日报';
-  const latest = x.channels.map(c => c.checkedAt).sort().at(-1);
-  const spendOrder = (a, b) => b.spend - a.spend;
-  const channels = x.channels.map(c=>({channel:c.channel,status:c.status,...M.aggregate(c.plans)}));
-  const totals = M.snapshot(x);
-  const complete = !!totals;
-  const history = week.map(M.snapshot);
-  const previous = history[5];
-  const dateKind = offline ? '离线快照' : x.date === yesterday ? '昨日数据' : '所选日期';
-  const updateTime = latest ? latest.slice(5) + ' 更新（北京时间）' : '更新时间待核';
+  const latest = range ? null : x.channels.map(c => c.checkedAt).sort().at(-1);
+  const spendOrder = (a,b) => b.spend-a.spend;
+  const totals=range ? M.interval(range.days.map(d=>d.report)) : M.snapshot(x);
+  const channels = totals?.channels || ['乘方','全域'].map((name,i)=>
+    (!range && M.overall(x.channels[i])) || {channel:name,status:'unverified'});
+  const complete=!!totals;
+  const history=week.map(M.snapshot);
+  const previous=history[5];
+  const verified=range?.days.filter(d=>d.row).length;
+  const coverage=range ? '已核实 '+verified+' / '+range.days.length+' 天':'';
+  const kind=range?'区间汇总':'投放复盘';
+  document.title = (spanLabel||x.date)+' · 歪歪的千川'+kind;
+  if(range){
+    $('#page-heading').textContent=spanLabel;
+    $('#topbar-sub').className='topbar-sub'+(complete?'':' pending');
+    $('#topbar-sub').innerHTML='<b>'+coverage+'</b><span>·</span><span>区间汇总 · 媒介歪歪</span>';
+    $('#sidebar-status').innerHTML='<div class="status-pill'+(complete?'':' pending')+'">'+coverage+'</div><div>区间汇总</div><small>'+spanLabel+'</small>';
+  } else {
+    const dateKind = offline ? '离线快照' : x.date === yesterday ? '昨日数据' : '所选日期';
+    const updateTime = latest ? latest.slice(5) + ' 更新（北京时间）' : '更新时间待核';
 
-  // Topbar & Sidebar status
-  $('#page-heading').textContent = x.date + ' 投放复盘';
-  const topbarSub = $('#topbar-sub');
-  topbarSub.className = 'topbar-sub' + (complete ? '' : ' pending');
-  topbarSub.innerHTML = '<b>' + (complete ? '双渠道已核实' : '待补齐') + '</b><span>·</span><span>' + dateKind + '</span><span>·</span><span>' + esc(updateTime) + '</span>';
+    // Topbar & Sidebar status
+    $('#page-heading').textContent = x.date + ' 投放复盘';
+    const topbarSub = $('#topbar-sub');
+    topbarSub.className = 'topbar-sub' + (complete ? '' : ' pending');
+    topbarSub.innerHTML = '<b>' + (complete ? '双渠道已核实' : '待补齐') + '</b><span>·</span><span>' + dateKind + '</span><span>·</span><span>' + esc(updateTime) + '</span>';
 
-  $('#sidebar-status').innerHTML =
-    '<div class="status-pill' + (complete ? '' : ' pending') + '">' + (complete ? '双渠道已核实' : '数据待补齐') + '</div>' +
-    '<div>' + dateKind + ' · ' + esc(x.date) + '</div>' +
-    '<small>' + esc(updateTime) + '</small>';
+    $('#sidebar-status').innerHTML =
+      '<div class="status-pill' + (complete ? '' : ' pending') + '">' + (complete ? '双渠道已核实' : '数据待补齐') + '</div>' +
+      '<div>' + dateKind + ' · ' + esc(x.date) + '</div>' +
+      '<small>' + esc(updateTime) + '</small>';
+
+  }
 
   // Section 1: Overview KPI Bento
   const cfStat = channels.find(c => c.channel === '乘方') || channels[0];
@@ -68,11 +139,11 @@ function app({ x, days, requested, offline, shared, week }) {
   if (complete) {
     const totalRoi = roiOf(totals);
     const totalRefundRatio = ratioOf(totals);
-    const refundTone = totalRefundRatio != null && totalRefundRatio >= 15 ? 'risk' : totalRefundRatio != null && totalRefundRatio >= 8 ? 'warn' : 'good';
-    const refundTag = totalRefundRatio == null ? '未核' : totalRefundRatio >= 15 ? '偏高' : totalRefundRatio >= 8 ? '关注' : '平稳';
+    const refundTone = totalRefundRatio == null ? '' : totalRefundRatio >= 15 ? 'risk' : totalRefundRatio != null && totalRefundRatio >= 8 ? 'warn' : 'good';
+    const refundTag = totalRefundRatio == null ? (totals.gmv===0?'无成交':'待核实') : totalRefundRatio >= 15 ? '偏高' : totalRefundRatio >= 8 ? '关注' : '平稳';
 
     $('#overview').innerHTML =
-      '<div class="sec-head" style="margin-bottom:-2px"><h2 id="overview-title">两渠道合计</h2><p>乘方 + 全域已核实达标计划汇总</p></div>' +
+      '<div class="sec-head" style="margin-bottom:-2px"><h2 id="overview-title">两渠道合计</h2><p>乘方 + 全域 · 含消耗不足 ¥20 的计划</p></div>' +
       '<div class="kpi-grid">' +
         '<div class="kpi-card kpi-hero">' +
           '<div class="kpi-top"><span class="kpi-label">成交 GMV</span><span class="kpi-pill">整体产出</span></div>' +
@@ -80,9 +151,9 @@ function app({ x, days, requested, offline, shared, week }) {
           '<div class="kpi-foot"><span>1h 净成交</span><b>' + money(totals.net1h) + '</b></div>' +
         '</div>' +
         '<div class="kpi-card">' +
-          '<div class="kpi-top"><span class="kpi-label">投放消耗</span><span class="kpi-pill">达标 ' + totals.plans + ' 计划</span></div>' +
+          '<div class="kpi-top"><span class="kpi-label">投放消耗</span><span class="kpi-pill">全计划</span></div>' +
           '<b class="kpi-val">' + money(totals.spend) + '</b>' +
-          '<div class="kpi-foot"><span>有消耗视频明细</span><b>' + totals.videos + ' 条</b></div>' +
+          '<div class="kpi-foot"><span>'+(range?'计划日（不去重）':'后台计划')+'</span><b>'+(totals.plans??'—')+'</b></div>' +
         '</div>' +
         '<div class="kpi-card">' +
           '<div class="kpi-top"><span class="kpi-label">支付 ROI</span><span class="kpi-pill">合计口径</span></div>' +
@@ -103,9 +174,14 @@ function app({ x, days, requested, offline, shared, week }) {
   } else {
     $('#overview').innerHTML =
       '<div class="card" style="padding:18px 20px">' +
-        '<div class="sec-head"><h2 id="overview-title">两渠道合计</h2><p>只统计当日消耗满 ¥20 的计划</p></div>' +
-        '<p class="overview-note" style="margin-top:12px">至少有一个渠道未完整核实，暂不出合计。下方保留已获取的明细。</p>' +
+        '<div class="sec-head"><h2 id="overview-title">两渠道合计</h2><p>后台全部计划</p></div>' +
+        '<p class="overview-note" style="margin-top:12px">'+(range?'日期有缺口或全计划数据未核实，暂不合计；已核实的日期请看下方逐日数据。':'后台全计划数据尚未核齐，暂不合计。下方明细仅含日消耗满 ¥20 的计划。')+'</p>' +
       '</div>';
+  }
+
+  if(complete && totals.net1h==null){
+    const missing=channels.filter(c=>c.net1h==null).map(c=>c.channel).join('、');
+    $('#overview').insertAdjacentHTML('beforeend','<p class="scope-lead">'+esc(missing)+'的全计划 1h 净成交尚未核齐，合计退款额与退款率暂留空。</p>');
   }
 
   // Section 2 Left: Channel Duel (Spotlights + Mix Bars + Comparison Table)
@@ -115,7 +191,7 @@ function app({ x, days, requested, offline, shared, week }) {
     const unavailable = s.status === 'unverified' || (s.status === 'partial' && !s.plans);
     return '<div class="ch-spot ' + cls + '">' +
       '<div class="ch-spot-head"><span class="channel-label ' + cls + '">' + esc(s.channel) + '</span><span style="font-size:11.5px;color:var(--ink-2)">' +
-        (s.status === 'complete' ? s.plans + ' 计划 · ' + s.videos + ' 视频' : (s.status === 'partial' ? '部分核实' : '未核实')) +
+        (s.status === 'complete' ? (s.plans==null?'全计划':s.plans+(range?' 计划日':' 个计划')) : (s.status === 'partial' ? '部分核实' : '未核实')) +
       '</span></div>' +
       '<div class="ch-spot-roi"><span>支付 ROI</span><b>' + (unavailable ? '—' : fmt(roiOf(s), 'roi')) + '</b></div>' +
       '<div class="ch-spot-meta"><span>GMV <strong>' + (unavailable ? '—' : money(s.gmv)) + '</strong></span><span>消耗 <strong>' + (unavailable ? '—' : money(s.spend)) + '</strong></span></div>' +
@@ -144,19 +220,52 @@ function app({ x, days, requested, offline, shared, week }) {
     tr('消耗', s => money(s.spend)) +
     tr('成交 GMV', s => money(s.gmv)) +
     tr('支付 ROI', s => fmt(roiOf(s), 'roi')) +
-    tr('订单 / 1h 净单', s => fmt(s.orders, 'orders') + ' / ' + fmt(s.plans ? s.netOrders1h : null, 'orders')) +
+    tr('订单 / 1h 净单', s => fmt(s.orders, 'orders') + ' / ' + fmt(s.netOrders1h, 'orders')) +
     tr('1h 退款率', s => fmt(ratioOf(s), 'refund1h')) +
     tr('1h 净成交', s => money(s.net1h)) +
-    tr('计划 / 视频', s => s.plans + ' / ' + s.videos) +
+    tr(range?'计划日（不去重）':'后台计划', s => s.plans ?? '—') +
     '</tbody></table>';
 
   $('#cards').innerHTML = spotlights +
     (mixRows ? '<div class="mix" aria-label="渠道占比">' + mixRows + '</div>' : '') +
     compare +
-    x.channels.filter(c => c.status !== 'complete').map(c =>
+    (range?[]:x.channels).filter(c => c.status !== 'complete').map(c =>
       '<div class="compare-detail">' + esc(c.channel) + (c.status === 'partial' ? '部分核实：' : '未核实：') + esc(c.note || '等待数据补齐。') + '</div>'
     ).join('');
 
+  bindNav();
+  function describe(r){
+    return '消耗 '+money(r.spend)+'｜GMV '+money(r.gmv)+'｜支付 ROI '+fmt(roiOf(r),'roi')+'｜成交 '+fmt(r.orders,'orders')+' 单｜1h 退款率 '+fmt(ratioOf(r),'refund1h');
+  }
+  if(range) {
+    $('#readout').hidden=false;
+    $('#review-title').textContent='逐日数据';
+    $('#review .sec-head p').textContent='全部计划 · 点击查看单日详情';
+    $('#signals').className='range-days';
+    $('#signals').innerHTML=range.days.map(({day,row,reason})=>{
+      const metric=(label,k)=>'<div><dt>'+label+'</dt><dd>'+fmt(row[k],k)+'</dd></div>';
+      return '<article class="range-day'+(row?'':' unknown')+'"><header><strong>'+dateLabel(day)+'</strong>'+
+        (row?'<a href="'+dayLink(day)+'" aria-label="查看 '+day+' 日报">查看日报 ↗</a>':'<small>'+reason+'</small>')+
+        '</header>'+(row?'<dl>'+metric('成交 GMV','gmv')+metric('消耗','spend')+metric('支付 ROI','roi')+metric('订单','orders')+metric('1h 退款率','refund1h')+'</dl>':'')+'</article>';
+    }).join('');
+    $('#health-box').hidden=false;
+    $('#health-box').innerHTML='<p class="scope-lead"><strong>区间口径</strong> · 包含首尾两天的全部计划。ROI 按总 GMV ÷ 总消耗计算，退款率按退款总额 ÷ 总 GMV 计算。日消耗满 ¥20 的计划、视频和复盘建议请进入单日日报查看。</p>';
+    if(complete){
+      bindCopy(()=>[spanLabel+' 千川区间汇总 · 媒介歪歪（全计划）',coverage,'两渠道合计：'+describe(totals),...channels.map(c=>c.channel+'：'+describe(c))].join('\n'),spanLabel+' 区间摘要');
+      $('#export').disabled=false;
+      $('#export').onclick=()=>{
+        const rows=[['起始日期','结束日期','媒介','范围（全部计划）','消耗(元)','整体成交金额(元)','支付ROI','成交订单','1h退款金额(元)','1h退款率','1h净成交(元)','1h净单','计划日(不去重)']];
+        const include=(a,b,stats)=>{
+          for(const row of [stats,...stats.channels])
+            rows.push([a,b,'歪歪',row.channel||'双渠道合计',row.spend,row.gmv,row.roi==null?'':fixed(row.roi),row.orders,row.refundAmount,row.refund1h==null?'':fmt(row.refund1h,'refund1h'),row.net1h,row.netOrders1h,row.plans]);
+        };
+        include(range.from,range.to,totals);
+        if(range.days.length>1) for(const {day,row} of range.days) include(day,day,row);
+        download(rows,range.from+'至'+range.to+'-歪歪千川全计划汇总.csv');
+      };
+    }
+    return;
+  }
   $('#source').innerHTML = x.channels.filter(c => c.note).map(c =>
     '<p>' + esc(c.channel) + '：' + esc(c.note) + (c.titleBasis ? ' ' + esc(c.titleBasis) : '') + '</p>'
   ).join('');
@@ -167,6 +276,8 @@ function app({ x, days, requested, offline, shared, week }) {
     return {...q,category:M.category(q),burn:M.streak(q,week)};
   }));
 
+  const detailChannels=x.channels.map(c=>({channel:c.channel,status:c.status,...M.aggregate(c.plans)}));
+  const detailTotal=M.aggregate(plans);
   const mostSpend = plans.slice().sort(spendOrder)[0];
   const noSale = plans.filter(p => p.gmv === 0);
   const positiveRefund = plans.filter(p => refundOf(p) > 0).sort((a, b) => refundOf(b) - refundOf(a));
@@ -208,10 +319,10 @@ function app({ x, days, requested, offline, shared, week }) {
     ? (complete ? '' : '<p class="signals-empty">只查看已获取的计划，不视为全量。</p>') + sigs
     : '<p class="signals-empty">当前暂无已核实的达标计划，数据齐备后可从这里直接进入优先复盘的明细。</p>';
 
-  if (complete && totals.spend > 0 && knownGMV === plans.length) {
+  if (detailChannels.every(c=>c.status==='complete') && detailTotal.spend > 0 && knownGMV === plans.length) {
     const noSaleSpend = sum(noSale, 'spend') || 0;
-    const convSpend = Math.max(0, Math.round((totals.spend - noSaleSpend) * 100) / 100);
-    const noSaleShare = noSaleSpend * 100 / totals.spend;
+    const convSpend = Math.max(0, Math.round((detailTotal.spend - noSaleSpend) * 100) / 100);
+    const noSaleShare = noSaleSpend * 100 / detailTotal.spend;
     const convShare = 100 - noSaleShare;
     const hb = $('#health-box');
     hb.hidden = false;
@@ -223,7 +334,7 @@ function app({ x, days, requested, offline, shared, week }) {
           '<span><i class="nav-dot cf"></i>有成交消耗 <em>' + money(convSpend) + '</em> (' + convShare.toFixed(1) + '%)</span>' +
           '<span><i class="nav-dot qy"></i>无成交消耗 <em>' + money(noSaleSpend) + '</em> (' + noSaleShare.toFixed(1) + '%)</span>' +
         '</div>' +
-        (noSale.length ? '<p class="review-note">无成交计划占总消耗 <b>' + noSaleShare.toFixed(1) + '%</b>。这里的「无成交」只指统计日后台整体成交金额为 ¥0。</p>' : '') +
+        (noSale.length ? '<p class="review-note">无成交计划占达标计划消耗 <b>' + noSaleShare.toFixed(1) + '%</b>。这里的「无成交」只指统计日后台整体成交金额为 ¥0。</p>' : '') +
       '</div>';
   }
 
@@ -232,7 +343,7 @@ function app({ x, days, requested, offline, shared, week }) {
   const advice = $('#advice');
   const adviceItems = $('#advice-items');
   if (advice && adviceItems) {
-    let safe = channels.filter(t => t.status === 'complete' && t.plans > 0);
+    let safe = detailChannels.filter(t => t.status === 'complete' && t.plans > 0);
     if (safe.length) {
       advice.hidden = false;
       $('#nav-advice').hidden = false;
@@ -270,7 +381,7 @@ function app({ x, days, requested, offline, shared, week }) {
         const p = replay(t);
         if (!p) return [];
         reviewPicks.replay.push(p);
-        return [button(p, p.creator || p.name, '支付 ROI ' + fmt(p.roi, 'roi') + ' vs 渠道 ' + fmt(roiOf(t), 'roi') + '；' + p.orders + ' 单；1h 净成交 ' + money(p.net1h))];
+        return [button(p, p.creator || p.name, '支付 ROI ' + fmt(p.roi, 'roi') + ' vs 渠道达标计划 ' + fmt(roiOf(t), 'roi') + '；' + p.orders + ' 单；1h 净成交 ' + money(p.net1h))];
       });
       const refundFocus = safe.flatMap(t => {
         const r = refunds(t), p = r[0];
@@ -279,8 +390,8 @@ function app({ x, days, requested, offline, shared, week }) {
         const net = t.net1h == null || !(t.spend > 0) ? null : t.net1h / t.spend;
         const sharePct = t.refundAmount > 0 ? Math.round(1000 * refundOf(p) / t.refundAmount) / 10 : null;
         const extra = p.orders == null ? '' : '；计划总成交 ' + fmt(p.orders, 'orders') + ' 单';
-        const note = '1h 退款 ' + money(refundOf(p)) + (sharePct == null ? '' : '（该渠道 ' + sharePct.toFixed(1) + '%）') + extra;
-        return [button(p, p.creator || p.name, note + '；渠道支付 ROI ' + fmt(roiOf(t), 'roi') + '，1h 净成交÷消耗 ' + fmt(net, 'roi'))];
+        const note = '1h 退款 ' + money(refundOf(p)) + (sharePct == null ? '' : '（该渠道达标计划 ' + sharePct.toFixed(1) + '%）') + extra;
+        return [button(p, p.creator || p.name, note + '；渠道达标计划 ROI ' + fmt(roiOf(t), 'roi') + '，1h 净成交÷消耗 ' + fmt(net, 'roi'))];
       });
 
       const totalAdviceBtns = zeros.length + candidates.length + refundFocus.length;
@@ -288,7 +399,7 @@ function app({ x, days, requested, offline, shared, week }) {
 
       adviceItems.innerHTML = '<div class="advice-list">' +
         lead('排查消耗', 'warn', '先排查无成交消耗', '先看各渠道消耗最高的零成交计划，对照素材的曝光、点击和商品页承接。缺点击数据时，不判断问题归因。', zeros) +
-        lead('复看素材', 'good', '复看当天转化素材', '从当天 ROI 高于本渠道整体、且已成交的计划里，先复看净成交较高的一条。关注是哪条素材在带单，而不是马上加预算。', candidates) +
+        lead('复看素材', 'good', '复看当天转化素材', '从当天 ROI 高于本渠道达标计划整体、且已成交的计划里，先复看净成交较高的一条。关注是哪条素材在带单，而不是马上加预算。', candidates) +
         lead('复核退款', 'risk', '把退款单独复核', '先核对退款金额最高的计划和退款原因，不把计划退款归到某条视频。1h 净成交÷消耗不等于支付 ROI；总成交单量用于判断样本大小。', refundFocus) +
         '</div>';
     }
@@ -366,7 +477,7 @@ function app({ x, days, requested, offline, shared, week }) {
   const histories=calendar.map((day,i)=>'<tr><th scope="row">'+dayPart(day)+'</th>'+
     ['spend','roi'].flatMap(k=>[0,1].map(j=>'<td>'+fmt(point(i,j,k),k)+'</td>')).join('')+'</tr>').join('');
   $('#trends').hidden=false;
-  $('#trends').innerHTML='<div class="sec-head"><h2 id="trends-title">近 7 日趋势</h2><p>'+dayPart(calendar[0])+' 至 '+dayPart(x.date)+' · 已核实 '+n+' / 7 天</p></div>'+
+  $('#trends').innerHTML='<div class="sec-head"><h2 id="trends-title">近 7 日趋势 · 全计划</h2><p>'+dayPart(calendar[0])+' 至 '+dayPart(x.date)+' · 已核实 '+n+' / 7 天</p></div>'+
     '<div class="trend-grid">'+graph('spend','消耗（元）')+graph('roi','支付 ROI')+'</div>'+
     '<p class="trend-note">'+(n<2?'数据不足，暂不判断走势。':'')+(!previous?'前一自然日暂无完整数据，环比留空。':'')+'图例为所选日数值；缺报或未核实不连线，不按 0 处理。</p>'+
     '<details class="trend-values"><summary>查看每日数值'+arrow+'</summary><div><table><thead><tr><th scope="col">日期</th><th scope="col">乘方消耗</th><th scope="col">全域消耗</th><th scope="col">乘方 ROI</th><th scope="col">全域 ROI</th></tr></thead><tbody>'+histories+'</tbody></table></div></details>';
@@ -436,9 +547,9 @@ function app({ x, days, requested, offline, shared, week }) {
   };
 
   function dailyText() {
-    const describe=r=>'消耗 '+money(r.spend)+'｜GMV '+money(r.gmv)+'｜支付 ROI '+fmt(roiOf(r),'roi')+'｜成交 '+fmt(r.orders,'orders')+' 单｜1h 退款率 '+fmt(ratioOf(r),'refund1h');
-    const lines=[x.date+' 千川日报 · 媒介歪歪（计划日消耗 ≥ ¥20）'];
-    if(complete) lines.push('合计 '+plans.length+' 个计划：'+describe(totals));
+
+    const lines=[x.date+' 千川日报 · 媒介歪歪（全计划）'];
+    if(complete) lines.push('两渠道合计：'+describe(totals));
     else lines.push('两渠道数据未齐，暂不合计。');
     for(const channel of channels) lines.push(channel.channel+'：'+(channel.status==='complete'?describe(channel):'未完整核实'));
     if(complete&&roiOf(cfStat)!=null&&roiOf(qyStat)!=null) {
@@ -447,6 +558,7 @@ function app({ x, days, requested, offline, shared, week }) {
         (cmp>0?'乘方':'全域')+'支付 ROI 比'+(cmp>0?'全域':'乘方')+'高 '+fixed(Math.abs(cmp))+'（按未取整值计算）。');
     }
     if(complete&&previous) lines.push('较前日：GMV '+deltaText('gmv')+'，消耗 '+deltaText('spend')+'，ROI '+deltaText('roi')+'，退款率 '+deltaText('refund1h')+'。');
+    lines.push('重点复盘（以下仅限日消耗 ≥ ¥20 的 '+plans.length+' 个计划）');
     if(burned.length) lines.push('连续空耗：'+burned.map(p=>p.channel+' '+p.name+' '+p.burn.count+' 天 '+money(p.burn.spend)).join('；')+'（按同名匹配）');
     for(const [k,prefix,metric] of [
       ['zero','优先排查',p=>'零成交，消耗 '+money(p.spend)],
@@ -458,26 +570,30 @@ function app({ x, days, requested, offline, shared, week }) {
     }
     return lines.join('\n');
   }
-  $('#copy-report').disabled=false;
-  $('#close-copy').onclick=()=>{$('#copy-fallback').hidden=true;$('#copy-report').focus();};
-  let dismiss;
-  $('#copy-report').onclick=async()=>{
-    const text=dailyText();
-    $('#copy-fallback').hidden=true;
-    clearTimeout(dismiss);
-    try {
-      await navigator.clipboard.writeText(text);
-      $('#copy-feedback').hidden=false;
-      $('#copy-feedback').textContent='已复制 '+x.date+' 全部达标计划的摘要，不含个人待办。';
-      dismiss=setTimeout(()=>$('#copy-feedback').hidden=true,3600);
-    } catch {
-      $('#copy-feedback').hidden=true;
-      $('#copy-fallback').hidden=false;
-      $('#copy-text').value=text;
-      $('#copy-text').focus();
-      $('#copy-text').select();
-    }
-  };
+  bindCopy(dailyText,x.date+' 全计划摘要，不含个人待办');
+  function bindCopy(makeText,label){
+    $('#copy-report').disabled=false;
+    $('#close-copy').onclick=()=>{$('#copy-fallback').hidden=true;$('#copy-report').focus();};
+    let dismiss;
+    $('#copy-report').onclick=async()=>{
+      const text=makeText();
+      $('#copy-fallback').hidden=true;
+      clearTimeout(dismiss);
+      try {
+        await navigator.clipboard.writeText(text);
+        $('#copy-feedback').hidden=false;
+        $('#copy-feedback').textContent='已复制 '+label+'。';
+        dismiss=setTimeout(()=>$('#copy-feedback').hidden=true,3600);
+      } catch {
+        $('#copy-feedback').hidden=true;
+        $('#copy-fallback').hidden=false;
+        $('#copy-text').value=text;
+        $('#copy-text').focus();
+        $('#copy-text').select();
+      }
+    };
+
+  }
 
   function traffic(v) {
     const {ctr,cpc,cpm,flag}=M.videoMetrics(v);
@@ -758,21 +874,24 @@ function app({ x, days, requested, offline, shared, week }) {
   $('#sort').onchange = draw;
 
   // Sidebar & Mobile scroll spy for clean active section indicator
-  const navLinks = all('[data-nav]');
-  const mobileLinks = all('.mobile-nav a[href^="#"]');
-  const setActiveSection = id => {
-    navLinks.forEach(n => n.classList.toggle('active', n.dataset.nav === id));
-    mobileLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-  };
-  mobileLinks.forEach(a=>a.addEventListener('click',()=>setActiveSection(a.hash.slice(1))));
-  navLinks.forEach(a => a.addEventListener('click', () => setActiveSection(a.dataset.nav)));
-  if ('IntersectionObserver' in window) {
-    const sections = ['overview','channels','advice','content','methodology'].map(id => document.getElementById(id)).filter(Boolean);
-    const io = new IntersectionObserver(entries => {
-      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible.length) setActiveSection(visible[0].target.id);
-    }, { rootMargin: '-12% 0px -65% 0px', threshold: 0 });
-    sections.forEach(s => io.observe(s));
+  function bindNav(){
+    const navLinks = all('[data-nav]');
+    const mobileLinks = all('.mobile-nav a[href^="#"]');
+    const setActiveSection = id => {
+      navLinks.forEach(n => n.classList.toggle('active', n.dataset.nav === id));
+      mobileLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    };
+    mobileLinks.forEach(a=>a.addEventListener('click',()=>setActiveSection(a.hash.slice(1))));
+    navLinks.forEach(a => a.addEventListener('click', () => setActiveSection(a.dataset.nav)));
+    if ('IntersectionObserver' in window) {
+      const sections = ['overview','channels','advice','content','methodology'].map(id => document.getElementById(id)).filter(Boolean);
+      const io = new IntersectionObserver(entries => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActiveSection(visible[0].target.id);
+      }, { rootMargin: '-12% 0px -65% 0px', threshold: 0 });
+      sections.forEach(s => io.observe(s));
+    }
+
   }
 
   function download(rows,filename) {
@@ -818,6 +937,14 @@ function app({ x, days, requested, offline, shared, week }) {
   draw();
 }
 
+function rangeError(from,to,days){
+  if(!DailyMetrics.valid(from)||!DailyMetrics.valid(to)) return '请填写有效的开始和结束日期。';
+  if(from>to) return '结束日期不能早于开始日期。';
+  if(!days.length) return '暂无已发布的日报。';
+  if(from<days.at(-1)||to>days[0]) return '可选范围：'+days.at(-1)+' 至 '+days[0]+'。';
+  return '';
+}
+
 ;(function () {
   const current = new URL(location.href);
   const valid = DailyMetrics.valid;
@@ -832,21 +959,48 @@ function app({ x, days, requested, offline, shared, week }) {
   }
 
   let load = async () => {
-    const index = await get('dates.json');
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),15000);
+    let index;
+    try{index=await get('dates.json',controller.signal);}
+    finally{clearTimeout(timeout);}
     if (!Array.isArray(index) || !index.every(valid)) throw Error('Invalid date list');
     const days = [...new Set(index)].sort().reverse();
     const requested = current.searchParams.get('day') || days[0];
-    const week = days.includes(requested) ? await Promise.all(DailyMetrics.calendar(requested).map(async day => {
-      if(!days.includes(day)) return null;
+    const indexed=new Set(days);
+    const reportFor=async (day,timeout=20000)=>{
+      if(!indexed.has(day)) return null;
       const abort=new AbortController();
-      const id=setTimeout(()=>abort.abort(),day===requested?20000:8000);
+      const id=setTimeout(()=>abort.abort(),timeout);
       try {
         return DailyMetrics.parse(await get('reports/'+day+'.json',abort.signal),day);
       } catch { return null; }
       finally { clearTimeout(id); }
-    })) : [];
+    };
+    if(current.searchParams.has('from')||current.searchParams.has('to')){
+      const from=current.searchParams.get('from')||'',to=current.searchParams.get('to')||'';
+      const error=rangeError(from,to,days);
+      const slots=[];
+      if(!error) {
+        const first=Date.parse(from),last=Date.parse(to);
+        for(let ms=first;ms<=last;ms+=86400000) slots.push({day:new Date(ms).toISOString().slice(0,10)});
+        let index=0;
+        const worker=async()=>{
+          while(index<slots.length){
+            const slot=slots[index++];
+            slot.report=await reportFor(slot.day);
+            slot.row=DailyMetrics.snapshot(slot.report);
+            slot.reason=!indexed.has(slot.day)?'缺少日报':!slot.report?'读取失败，请重试':'全计划数据待核';
+          }
+        };
+        await Promise.all(Array.from({length:Math.min(5,slots.length)},worker));
+      }
+      return app({days,requested,week:[],offline:false,shared:true,range:{from,to,days:slots,error}});
+    }
+    const week=days.includes(requested) ? await Promise.all(DailyMetrics.calendar(requested)
+      .map(day=>reportFor(day,day===requested?20000:8000))) : [];
     const x=week.at(-1);
-    if(!x && days.includes(requested)) throw Error('Could not verify report');
+
     if (x) {
       document.querySelector('#readout').hidden = false;
       document.querySelector('#content').hidden = false;

@@ -1790,6 +1790,54 @@ summary .val label { pointer-events:none; }
 }
 @media (max-width:370px) { .kpi-card:not(.kpi-hero) .kpi-val {font-size:19px;} .val {font-size:12px;} .grid,.vtable .grid {column-gap:4px;} }
 @media print { .plan-actions,.todo-tools,#copy-feedback,#copy-fallback {display:none!important;} }
+/* Inclusive date selection uses the same component language as the ledger. */
+#overview {scroll-margin-top: 280px}
+.period-mode button {padding:0 12px}
+#rangeForm {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px 16px}
+#rangeForm label {display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;color:var(--ink-2)}
+#rangeForm input {width:160px;min-width:0;font:inherit;color:var(--ink);padding:4px 8px}
+#rangeForm input[aria-invalid="true"] {border-color:var(--risk)}
+#rangeApply {background:var(--ink);color:var(--surface);border-color:var(--ink)}
+#rangeApply:hover {background:var(--accent-hover)}
+#rangeHint {font-size:12px;color:var(--muted);margin-left:auto}
+.range-dirty :is(#readout,#overview,#copy-feedback,#copy-fallback) {display:none!important}
+#rangeHint.error {color:var(--risk);font-weight:600}
+.range-days {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;max-height:640px;overflow:auto;padding:3px}
+.range-day {border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;min-width:0}
+.range-day header,.range-day dl {display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.range-day dl {margin:10px 0 0;gap:6px 12px}
+.range-day dt {font-size:12px;color:var(--muted)}
+.range-day dd {font-size:14px;font-weight:650;margin:0}
+.range-day a {color:var(--cf);font-weight:600;font-size:13px}
+.range-day small {color:var(--risk)}
+.range-day header {font-size:14px}
+.range-day:not(.unknown):hover {border-color:var(--cf-border);background:var(--surface-2)}
+.scope-lead {font-size:12.5px;color:var(--muted);line-height:1.55}
+.scope-lead strong {color:var(--ink-2)}
+.kpi-foot .scope-lead {overflow-wrap:anywhere}
+@media (max-width:640px) {
+  .period-mode {grid-template-columns:1fr 1.4fr}
+  .topbar-actions .period-mode {grid-column:1/2}
+  .period-mode button {padding:0 4px;min-width:0}
+  .topbar-actions .input-wrap {grid-column:2/3;min-width:0}
+  .topbar-actions .date-select {padding:0 22px 0 8px;font-size:13px;background-position:right 5px center}
+  .topbar-actions .input-wrap svg {display:none}
+  .range-mode .topbar-actions .period-mode {grid-column:1/-1}
+  #rangeForm {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+  #rangeForm label {align-items:stretch;flex-direction:column;gap:4px;font-size:13px}
+  #rangeForm input {width:100%;padding:2px 6px}
+  #rangeHint {font-size:11.5px;margin:0}
+  #overview {scroll-margin-top:420px}
+  .range-days {max-height:none;overflow:visible}
+}
+@media (max-width:360px) {
+  .topbar-actions .date-select, #rangeForm input {font-size:12px}
+  .range-mode .topbar h1 {font-size:17px}
+  .kpi-top .kpi-label {font-size:12px}
+  .kpi-top .kpi-pill {padding:2px 4px;font-size:10px}
+  .kpi-foot {font-size:11.5px;column-gap:4px}
+}
+@media print {#rangeForm {display:none} .range-days {max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -1810,7 +1858,7 @@ summary .val label { pointer-events:none; }
       <a class="nav-item active" href="#overview" data-nav="overview">
         <span class="nav-item-lead">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-          今日总览
+          投放总览
         </span>
       </a>
       <a class="nav-item" href="#advice" data-nav="advice" id="nav-advice" hidden>
@@ -1836,9 +1884,9 @@ summary .val label { pointer-events:none; }
     </nav>
 
     <div class="nav-group" id="sidebar-filters" aria-label="快捷筛选">
-      <div class="nav-label">快捷筛选</div>
+      <div class="nav-label">明细筛选 · 日消耗 ≥ ¥20</div>
       <button type="button" class="nav-item" data-quick="all" aria-pressed="true">
-        <span class="nav-item-lead"><span class="nav-dot all" aria-hidden="true"></span>全部计划</span>
+        <span class="nav-item-lead"><span class="nav-dot all" aria-hidden="true"></span>全部达标计划</span>
         <span class="nav-badge" id="q-all">—</span>
       </button>
       <button type="button" class="nav-item" data-quick="cf" aria-pressed="false">
@@ -1876,12 +1924,16 @@ summary .val label { pointer-events:none; }
       <div class="topbar-title">
         <div class="topbar-row">
           <h1 id="page-heading">千川投放日报</h1>
-          <span class="scope-chip">消耗满 ¥20 达标计划</span>
+          <span class="scope-chip">全计划汇总</span>
         </div>
         <p class="topbar-sub" id="topbar-sub">媒介：歪歪 · 共享只读</p>
       </div>
 
       <div class="topbar-actions">
+        <div class="switch period-mode" role="group" aria-label="统计周期">
+          <button type="button" id="singleMode" aria-pressed="true" disabled>单日</button>
+          <button type="button" id="rangeMode" aria-pressed="false" disabled>日期区间</button>
+        </div>
         <div class="input-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
           <select id="date" class="date-select" aria-label="统计日期"></select>
@@ -1893,6 +1945,12 @@ summary .val label { pointer-events:none; }
         </button>
       </div>
     </header>
+    <form id="rangeForm" class="card" hidden novalidate>
+      <label>开始日期<input id="rangeFrom" name="from" type="date" required></label>
+      <label>结束日期<input id="rangeTo" name="to" type="date" required></label>
+      <button id="rangeApply" type="submit">查看合计</button>
+      <div id="rangeHint" role="status">北京时间，含首尾两天</div>
+    </form>
     <p id="copy-feedback" role="status" hidden></p>
     <section id="copy-fallback" class="card" hidden>
       <div class="sec-head"><label for="copy-text">浏览器不允许直接复制，请手动复制下方摘要</label><button id="close-copy">收起</button></div>
@@ -1900,7 +1958,7 @@ summary .val label { pointer-events:none; }
     </section>
 
     <nav class="mobile-nav" aria-label="快捷跳转">
-      <a href="#overview" class="active">今日总览</a>
+      <a href="#overview" class="active">投放总览</a>
       <a href="#channels">渠道对照</a>
       <a href="#advice" id="m-nav-advice" hidden>复盘建议</a>
       <a href="#content">计划明细</a>
@@ -1916,7 +1974,7 @@ summary .val label { pointer-events:none; }
       <section id="channels" class="card pane" aria-labelledby="compare-title">
         <div class="sec-head">
           <h2 id="compare-title">渠道对照</h2>
-          <p>乘方 vs 全域 · 效率拆解</p>
+          <p>全计划 · 不限消耗金额</p>
         </div>
         <div id="cards"></div>
       </section>
@@ -1924,7 +1982,7 @@ summary .val label { pointer-events:none; }
       <section id="review" class="card pane" aria-labelledby="review-title">
         <div class="sec-head">
           <h2 id="review-title">今日先看</h2>
-          <p>点击定位到对应计划</p>
+          <p>日消耗 ≥ ¥20 · 点击定位</p>
         </div>
         <div id="signals" class="signals-wrap"></div>
         <div id="health-box" class="health-box" hidden></div>
@@ -1935,16 +1993,16 @@ summary .val label { pointer-events:none; }
     <section id="advice" class="card advice" aria-labelledby="advice-heading" hidden>
       <div class="sec-head">
         <h2 id="advice-heading">数据复盘建议</h2>
-        <p>基于所选日期 · 只供人工复核</p>
+        <p>日消耗 ≥ ¥20 · 只供人工复核</p>
       </div>
       <div id="advice-items"></div>
-      <p class="advice-note">只看该日达标计划。单日数据不能证明长期表现，也不用于自动调整投放。</p>
+      <p class="advice-note">只看日消耗满 ¥20 的计划。单日数据不能证明长期表现，也不用于自动调整投放。</p>
     </section>
 
     <section id="content" class="ledger" hidden aria-labelledby="plan-title">
       <div class="ledger-head">
         <div class="ledger-head-left">
-          <h2 id="plan-title" tabindex="-1">计划明细</h2>
+          <h2 id="plan-title" tabindex="-1">计划明细 · 日消耗 ≥ ¥20</h2>
           <span aria-live="polite" id="amount"></span>
         </div>
         <div class="switch" aria-label="汇总方式" role="group">
@@ -2006,14 +2064,15 @@ summary .val label { pointer-events:none; }
         <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="foot-body">
-        <p>按北京时间自然日统计，仅包含「歪歪」当日消耗满 ¥20 的计划。支付 ROI = 整体成交金额 ÷ 消耗。两渠道 ROI 用合计金额算，不是两边 ROI 取平均。视频明细按计划计数，同一视频出现在多个计划时不去重。</p>
+        <p>单日与区间总览、渠道对照、环比和趋势均为媒介「歪歪」的后台全部计划，含日消耗不足 ¥20 的计划。区间按北京时间自然日计算，含起止两天，缺日不补零。跨日计划按计划日计数，不按名称去重。</p>
+        <p>下方单日复盘、达人与品类分组、计划与视频明细及调整清单，仅统计当日消耗 ≥ ¥20 的计划。支付 ROI = 整体成交金额 ÷ 消耗。两渠道 ROI 用合计金额算，不是两边 ROI 取平均。视频明细按计划计数，同一视频出现在多个计划时不去重。</p>
         <p>「主力」为按视频消耗降序累计覆盖到计划消耗 80% 的视频，含跨过门槛的那条。视频金额不重复计入计划。视频消耗未对齐时，以计划为准。</p>
         <p>1 小时退款率 = 1 小时内退款金额 ÷ 整体成交金额。1 小时退款金额可用整体成交金额减 1 小时净成交金额核对，原始口径缺失时不推断。计划与视频成交额的差异不分摊；未获取的指标为“—”。CSV 导出保留当前筛选到的计划及其全部已核实视频。</p>
         <p>近 7 日以所选日为止，按自然日等距绘制。前一日缺报或未核实不跨日比较；前值为零不计算相对涨跌幅。ROI 比较未取整比值，退款率比较百分点，先算差再四舍五入。缺口不补零。</p>
         <p>连续空耗仅限近 7 天：截至所选日连续至少 2 天各花满 ¥20，逐日 GMV 和成交单均为零，累计超过 ¥300。按渠道、完整计划名、达人名逐日唯一匹配；没有公开 ID，仅为同名线索。重名、改名、缺报、未达门槛或指标不明即中断，不自动操作。</p>
         <p>聚合按筛选后的计划统计，达人按计划署名归组。品类从计划名和视频标题推断，非实际 SKU。混合计划不拆分金额。分组 ROI 与退款率按金额重算，数据缺失不取零。</p>
         <p>CTR = 点击 ÷ 曝光，CPC = 消耗 ÷ 点击，CPM = 消耗 ÷ 曝光 × 1,000。分母为零或缺值显示“—”。消耗 ≥ ¥10 且曝光 ≤ 1、点击数高于曝光数，或点击 ≥ 50 且 CTR ≥ 5% 但 GMV 为零，标记供人工核对，不代表已确认异常或具体原因。</p>
-        <p>复制摘要以所选日全部达标计划为准；调整清单仅导出当日在本浏览器内标记的计划，不受当前筛选影响。不会把标记发往千川。</p>
+        <p>单日和区间复制摘要均使用全计划合计，单日复盘清单仅含当日达标计划；调整清单仅导出当日在本浏览器内标记的计划，不受当前筛选影响。不会把标记发往千川。</p>
         <div id="source"></div>
       </div>
     </details>
@@ -2021,7 +2080,7 @@ summary .val label { pointer-events:none; }
     <noscript>请启用 JavaScript 后查看日报。</noscript>
   </main>
 </div>
-<script defer src="./metrics.js?v=20261217r2"></script>
-<script defer src="./dashboard.js?v=20261217r2"></script>
+<script defer src="./metrics.js?v=20261217r3"></script>
+<script defer src="./dashboard.js?v=20261217r3"></script>
 </body>
 </html>

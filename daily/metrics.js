@@ -39,10 +39,41 @@ const DailyMetrics = (() => {
       ...normalize(p),videos:p.videos.map(normalize).sort((a,b)=>b.spend-a.spend)
     }))}))};
   }
+  // The published plans[] is an explicitly thresholded ledger, not the backend total.
+  // Never recover missing orders or fees by averaging ratios or subtracting percentages.
+  function overall(c) {
+    const t=c?.overall, money=v=>nonnegative(v) && Number.isSafeInteger(cents(v)) && Math.abs(v*100-cents(v))<1e-6;
+    const count=v=>Number.isSafeInteger(v) && v>=0;
+    if(!c||c.status!=='complete'||!t||!money(t.spend)||!money(t.gmv)||!count(t.orders)) return null;
+    const listed=aggregate(c.plans);
+    if(cents(t.spend)<cents(listed.spend) ||
+       (listed.gmv!=null && cents(t.gmv)<cents(listed.gmv)) ||
+       (listed.orders!=null && t.orders<listed.orders) ||
+       (t.plans!=null&&(!count(t.plans)||t.plans<c.plans.length))) return null;
+    if(t.net1h!=null && (!money(t.net1h) || t.net1h>t.gmv)) return null;
+    if(t.netOrders1h!=null && (!count(t.netOrders1h) || t.netOrders1h>t.orders)) return null;
+    return rollup([t],c.channel);
+  }
+  function rollup(rows,channel) {
+    if(!rows.length || rows.some(r=>!r)) return null;
+    const t={channel,status:'complete'};
+    for(const k of ['spend','gmv','orders','net1h','netOrders1h','plans']) t[k]=sum(rows,k);
+    t.refundAmount=refundOf(t);
+    t.roi=roiOf(t); t.refund1h=ratioOf(t);
+    return t;
+  }
   function snapshot(report) {
-    if(!report || !report.channels.every(c=>c.status==='complete')) return null;
-    const rows = report.channels.map(c=>({...aggregate(c.plans),channel:c.channel}));
-    return {date:report.date, channels:rows, ...aggregate(report.channels.flatMap(c=>c.plans))};
+    if(!report || report.channels.length!==2) return null;
+    const channels=report.channels.map(overall);
+    const combined=rollup(channels);
+    return combined?{date:report.date,channels,...combined}:null;
+  }
+  function interval(reports) {
+    if(!reports.length || reports.some((r,i)=>!r||(i&&Date.parse(r.date)-Date.parse(reports[i-1].date)!==86400000))) return null;
+    const rows=reports.map(snapshot);
+    if(rows.some(r=>!r)) return null;
+    const channels=['乘方','全域'].map((name,i)=>rollup(rows.map(r=>r.channels[i]),name));
+    return {channels,...rollup(channels)};
   }
   function change(now,prev,k) {
     const a=now?.[k], b=prev?.[k];
@@ -116,6 +147,6 @@ const DailyMetrics = (() => {
       return {...v,major};
     });
   };
-  return {valid,calendar,parse,aggregate,change,snapshot,refundOf,roiOf,ratioOf,sum,unique,streak,category,groups,videoMetrics,low,majorVideos};
+  return {valid,calendar,parse,aggregate,change,snapshot,overall,interval,refundOf,roiOf,ratioOf,sum,unique,streak,category,groups,videoMetrics,low,majorVideos};
 })();
 if(typeof module!=='undefined' && module.exports) module.exports=DailyMetrics;
