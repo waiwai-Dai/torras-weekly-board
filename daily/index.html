@@ -1838,6 +1838,36 @@ summary .val label { pointer-events:none; }
   .kpi-foot {font-size:11.5px;column-gap:4px}
 }
 @media print {#rangeForm {display:none} .range-days {max-height:none;overflow:visible}}
+/* Audited paid products, using the same card and accent tokens as the ledger. */
+#product-sales{padding:18px 20px;min-width:0;scroll-margin-top:100px}
+.ps-intro{margin:4px 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.ps-basis-note{font-size:12.5px;line-height:1.6;margin:10px 0 0;color:var(--muted)}
+.ps-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ps-toolbar select{margin-left:auto;font:inherit;font-size:13px;max-width:100%}
+.ps-metrics{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;margin:14px 0 4px}
+.ps-metrics>div{padding:12px 16px;min-width:0}
+.ps-metrics>div+div{border-left:1px solid var(--line)}
+.ps-metrics span,.ps-foot,.ps-empty,.ps-issue{color:var(--muted);font-size:12px}
+.ps-metrics b{display:block;margin-top:3px;font-size:clamp(16px,2vw,22px);line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ps-metrics>div:first-child b{color:var(--cf)}
+.ps-stamp{display:inline-block;border-radius:999px;padding:4px 8px;background:var(--cf-soft);color:var(--cf);font-size:11px;font-weight:650}
+.ps-stamp.partial,.ps-note{color:var(--warn)}
+.ps-stamp.partial{background:var(--surface-2)}
+.ps-note,.ps-foot,.ps-issue{margin:10px 0 0;line-height:1.65}
+.ps-note{font-size:13px}
+.ps-issue summary{cursor:pointer;color:var(--ink-2)}
+.ps-issue p{padding:3px 0 4px;line-height:1.8}
+.ps-scroll{overflow-x:auto}
+.ps-table{border-collapse:collapse;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.ps-table th,.ps-table td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.ps-table th:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere;width:58%;line-height:1.55}
+.ps-table thead th{font-weight:500;color:var(--muted);font-size:12px}
+.ps-rank{font-size:11px;color:var(--muted);font-weight:600;margin-right:8px}
+.ps-name{font-weight:600;color:var(--ink)}
+.ps-empty{padding:14px 2px}
+.range-dirty #product-sales{display:none!important}
+@media(max-width:650px){#product-sales{padding:14px 12px}.ps-table th,.ps-table td{padding:8px 3px;font-size:12px}.ps-table th:first-child{width:auto}.ps-metrics>div{padding:9px 6px}.ps-metrics span{font-size:11px}.ps-metrics{grid-template-columns:1.45fr 1fr .9fr}.ps-toolbar select{font-size:12px}.ps-rank{display:block;margin:0}.ps-table td{white-space:nowrap;overflow-wrap:normal}.ps-table th:first-child{min-width:78px;width:auto}.ps-table th:not(:first-child){white-space:nowrap}}
+@media print{.ps-toolbar{display:none}}
 </style>
 </head>
 <body>
@@ -1868,6 +1898,7 @@ summary .val label { pointer-events:none; }
         </span>
         <span class="nav-badge" id="nav-advice-count">3</span>
       </a>
+      <a class="nav-item" href="#product-sales" data-nav="product-sales" data-product-nav hidden><span class="nav-item-lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 9-4 9 4v12l-9 4-9-4zM3 6l9 4 9-4m-9 4v12"/></svg>商品成交</span></a>
       <a class="nav-item" href="#content" data-nav="content" id="nav-content">
         <span class="nav-item-lead">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
@@ -1961,6 +1992,7 @@ summary .val label { pointer-events:none; }
       <a href="#overview" class="active">投放总览</a>
       <a href="#channels">渠道对照</a>
       <a href="#advice" id="m-nav-advice" hidden>复盘建议</a>
+      <a href="#product-sales" data-product-nav hidden>商品成交</a>
       <a href="#content">计划明细</a>
       <a href="#methodology">统计口径</a>
       <a href="../">周看板</a>
@@ -1989,6 +2021,14 @@ summary .val label { pointer-events:none; }
       </section>
     </div>
 
+    <section id="product-sales" class="card" hidden aria-labelledby="ps-heading">
+      <div class="sec-head"><h2 id="ps-heading">商品成交明细</h2><span id="ps-scope" class="ps-stamp" role="status">正在核对</span></div>
+      <p class="ps-intro"><span id="ps-date"></span> · 歪歪全部计划 · 乘方与全域合计</p>
+      <div class="ps-toolbar">
+        <select id="ps-sort" aria-label="出单商品排序" disabled><option value="gmvCents">按成交金额排序</option><option value="orders">按成交单量排序</option></select>
+      </div>
+      <div id="ps-results" aria-live="polite"><p class="ps-empty">正在读取所选日期的商品明细…</p></div>
+    </section>
     <section id="trends" class="card" hidden aria-labelledby="trends-title"></section>
     <section id="advice" class="card advice" aria-labelledby="advice-heading" hidden>
       <div class="sec-head">
@@ -2081,6 +2121,7 @@ summary .val label { pointer-events:none; }
   </main>
 </div>
 <script defer src="./metrics.js?v=20261217r3"></script>
-<script defer src="./dashboard.js?v=20261217r3"></script>
+<script defer src="./product-sales.js?v=20261225p1"></script>
+<script defer src="./dashboard.js?v=20261225p1"></script>
 </body>
 </html>

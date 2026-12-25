@@ -98,6 +98,19 @@ function app({ x, days, requested, offline, shared, week, range }) {
     return;
   }
 
+  if (typeof ProductSales !== 'undefined') {
+    const scopes=(range ? range.days : [{day:x.date,report:x}]).map(slot=>({
+      day:slot.day,archive:Object.fromEntries((slot.report?.channels||[]).map(c=>[
+        c.channel==='乘方'?'cf':'qy', M.overall(c)
+      ]))
+    }));
+    // A missing optional product archive must never block plan KPIs.
+    ProductSales.mount(scopes).catch(()=>{
+      const el=document.querySelector('#ps-results');
+      if(el) el.textContent='商品明细读取失败，请刷新重试。原日报指标不受影响。';
+    });
+  }
+
   const latest = range ? null : x.channels.map(c => c.checkedAt).sort().at(-1);
   const spendOrder = (a,b) => b.spend-a.spend;
   const totals=range ? M.interval(range.days.map(d=>d.report)) : M.snapshot(x);
@@ -884,7 +897,7 @@ function app({ x, days, requested, offline, shared, week, range }) {
     mobileLinks.forEach(a=>a.addEventListener('click',()=>setActiveSection(a.hash.slice(1))));
     navLinks.forEach(a => a.addEventListener('click', () => setActiveSection(a.dataset.nav)));
     if ('IntersectionObserver' in window) {
-      const sections = ['overview','channels','advice','content','methodology'].map(id => document.getElementById(id)).filter(Boolean);
+      const sections = ['overview','channels','product-sales','advice','content','methodology'].map(id => document.getElementById(id)).filter(Boolean);
       const io = new IntersectionObserver(entries => {
         const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible.length) setActiveSection(visible[0].target.id);
