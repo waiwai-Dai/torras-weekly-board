@@ -17,7 +17,7 @@ const ProductSales = (() => {
   function channelSlot(value) {
     if(!value || !statuses.has(value.status) || !Object.hasOwn(bases,value.basis) || !Object.hasOwn(sources,value.source) || !Array.isArray(value.rows) ||
        !optional(value.baseGmvCents) || !optional(value.baseOrders)) return null;
-    if(value.status==='unavailable') return null;
+    if(value.status==='unavailable' || (value.checkMethod!=null&&!['dailyControl','nativeDayArchiveAndMonth'].includes(value.checkMethod))) return null;
     const seen=new Set(), records=[];
     for(const r of value.rows) {
       if(!r || !/^p[a-z0-9]{2,18}$/.test(r.key) || seen.has(r.key) ||
@@ -32,13 +32,13 @@ const ProductSales = (() => {
       (value.baseOrders!==null&&sum.orders>value.baseOrders);
     if(over||!safe(sum.gmvCents)||!safe(sum.orders)) return null;
     const complete=value.status==='verified' && value.baseGmvCents===sum.gmvCents && value.baseOrders===sum.orders;
-    return {rows:records,sum,basis:value.basis,source:value.source,baseGmvCents:value.baseGmvCents,baseOrders:value.baseOrders,complete};
+    return {rows:records,sum,basis:value.basis,source:value.source,checkMethod:value.checkMethod||'dailyControl',baseGmvCents:value.baseGmvCents,baseOrders:value.baseOrders,complete};
   }
   function aggregate(slots, channel, metric='gmvCents', basis='qianchuanProductGross') {
     const keys=channel==='cf'||channel==='qy'?[channel]:['cf','qy'];
     const known=ZERO(), groups=new Map(), issues=[], completed=[], expected=slots.length*keys.length;
     let available=0, baseGmvCents=0, baseOrders=0, unknownGmv=false, unknownOrders=false;
-    let drift=0,deltaGmv=0,deltaOrders=0,comparGmv=0,comparOrders=0;const evidence=new Set(),archiveTotal=ZERO();let archiveComplete=expected>0;
+    let archiveAndMonth=0,drift=0,deltaGmv=0,deltaOrders=0,comparGmv=0,comparOrders=0;const evidence=new Set(),archiveTotal=ZERO();let archiveComplete=expected>0;
     for(const slot of slots) for(const k of keys) {
       const archive=slot.archive?.[k];
       if(archive&&Number.isFinite(archive.gmv)&&archive.gmv>=0&&safe(archive.orders)){
@@ -47,6 +47,7 @@ const ProductSales = (() => {
       const v=channelSlot(slot.products?.[k]);
       if(!v||v.basis!==basis) { unknownGmv=true;unknownOrders=true;issues.push(slot.day.slice(5)+' '+label[k]+(v?'：仅有'+bases[v.basis]+'口径':'：商品明细未核实'));continue; }
       evidence.add(sources[v.source]);
+      if(v.complete&&v.checkMethod==='nativeDayArchiveAndMonth')archiveAndMonth++;
       available++;
       const different=archive&&((v.baseGmvCents!=null&&archive.gmv!=null&&Math.round(archive.gmv*100)!==v.baseGmvCents)||
         (v.baseOrders!=null&&archive.orders!=null&&archive.orders!==v.baseOrders));
@@ -63,7 +64,7 @@ const ProductSales = (() => {
         item.name=r.name; add(item,r); add(item[k],r);
       }
     }
-    return {expected,available,complete:completed.length===expected&&expected>0,verified:completed.length,known,issues,drift,deltaGmv,deltaOrders,comparGmv,comparOrders,archiveTotal:archiveComplete?archiveTotal:null,evidence:[...evidence],
+    return {expected,available,complete:completed.length===expected&&expected>0,verified:completed.length,known,issues,drift,archiveAndMonth,deltaGmv,deltaOrders,comparGmv,comparOrders,archiveTotal:archiveComplete?archiveTotal:null,evidence:[...evidence],
       baseGmvCents:unknownGmv?null:baseGmvCents,baseOrders:unknownOrders?null:baseOrders,
       residualGmvCents:unknownGmv?null:baseGmvCents-known.gmvCents,residualOrders:unknownOrders?null:baseOrders-known.orders,
       rows:[...groups.values()].sort((a,b)=>b[metric]-a[metric] || b[metric==='orders'?'gmvCents':'orders']-a[metric==='orders'?'gmvCents':'orders']||a.name.localeCompare(b.name,'zh-CN')||a.key.localeCompare(b.key))};
@@ -107,8 +108,9 @@ const ProductSales = (() => {
       } else body='<p class="ps-empty">'+(!a.available?'所选日期尚无可核实的商品成交明细。':a.complete?'已核对：所选范围无成交。':'暂无可列出的已核实出单商品。')+'</p>';
       const gap=(!a.complete && (a.residualGmvCents>0||a.residualOrders>0))?
         '<p class="ps-note"><b>未归属商品：</b>'+yuan(a.residualGmvCents)+' · '+num(a.residualOrders)+' 单。不分摊到已知商品。</p>':'';
+      const method=a.archiveAndMonth?'<p class="ps-foot">核对方式：'+a.archiveAndMonth+' 个渠道日使用千川原生分日商品明细，与归档日账金额、单量相符，并通过同期全量计划核对；这些日期未重复抓取当日全计划总表。'+(a.verified>a.archiveAndMonth?'另有 '+(a.verified-a.archiveAndMonth)+' 个渠道日与本次后台分日控制直接核对。':'')+'</p>':'';
       const archiveNote=a.archiveTotal&&(!a.complete||a.drift)?'<p class="ps-note">原日报全计划快照：'+yuan(a.archiveTotal.gmvCents)+' / '+num(a.archiveTotal.orders)+' 单。仅供核对，不分摊到商品。</p>':'';
-      host.innerHTML='<p class="ps-basis-note">'+dimNote+'</p>'+summary+notice+body+gap+archiveNote+issue+'<p class="ps-foot">'+(a.evidence.length?a.evidence.join('、')+' · ':'')+'全部歪歪计划，不设 ¥20 门槛。统计整体支付成交，不扣 1 小时退款；占比以所选范围的同口径整体成交为分母，分母未核齐或为 0 时显示「—」。</p>';
+      host.innerHTML='<p class="ps-basis-note">'+dimNote+'</p>'+summary+notice+body+gap+archiveNote+method+issue+'<p class="ps-foot">'+(a.evidence.length?a.evidence.join('、')+' · ':'')+'全部歪歪计划，不设 ¥20 门槛。统计整体支付成交，不扣 1 小时退款；占比以所选范围的同口径整体成交为分母，分母未核齐或为 0 时显示「—」。</p>';
     }
     sort.disabled=false;sort.onchange=()=>{metric=sort.value==='orders'?'orders':'gmvCents';draw();};
     draw();
