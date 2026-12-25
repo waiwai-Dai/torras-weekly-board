@@ -114,6 +114,11 @@ const ProductSales = (() => {
     }
     sort.disabled=false;sort.onchange=()=>{metric=sort.value==='orders'?'orders':'gmvCents';draw();};
     draw();
+    // The target was hidden while the selected report was loading. Native hash scrolling may have missed it.
+    // Respect a reader who has already moved away rather than forcing a delayed jump.
+    if(location.hash==='#product-sales' && window.scrollY<2) requestAnimationFrame(()=>{
+      if(location.hash==='#product-sales' && window.scrollY<2) box.scrollIntoView({block:'start',behavior:'instant'});
+    });
   }
   return {channelSlot,aggregate,mount};
 })();
