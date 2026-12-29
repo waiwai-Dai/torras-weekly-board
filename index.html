@@ -906,7 +906,7 @@ W=$('week').value;document.title='图拉斯 · 媒介汇总周看板 | 2026-W'+W
 put('status',W==='52'?'本期 · W52':W==='48'?'参考周':'历史快照');
 show('balance',A?.balance!=null?`<span>媒介达人 · 可用余额　<b class="num">${yen(A.balance)}</b></span><span>${E(A.balanceAt)} 快照</span>`:`<span>${(is50||Number(W)>=51)?'媒介达人 · 本期余额时点待核':'双账户过渡周 · 历史快照'}</span>`);
 put('subtitle',d.period+'　 ·  '+(W==='48'?'双账户过渡周':'媒介达人')+'　 ·  全域 + 乘方');
-put('badgeOverview',is50?'W50':'W'+W);put('badgeMaterials',had||'—');put('badgeRevival',d.revivals.length||'—');put('badgeRadar',d.top20.length||'待补');put('badgeBlockers',d.blockers.length);
+put('badgeOverview',is50?'W50':'W'+W);put('badgeMaterials',had||'—');put('badgeRevival',d.revivals.length||'—');put('badgeRadar',d.top20.length||(W==='52'&&d.screenshotConfig?'截图 '+d.screenshotConfig.rows.length:'待补'));put('badgeBlockers',d.blockers.length);
 const totalSpend=A?.spend,accountRoi=ratio(A?.gmv,totalSpend),qual=L.filter(m=>m.roi>=3.45).length;
 if(Number(W)>=51){
 const spendOK=totalSpend!=null;const roi=ratio(A?.gmv,totalSpend), roster=d.materialsComplete;
